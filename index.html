@@ -1,1146 +1,1035 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AI Council 我的 AI 智囊團</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0b1219">
+<title>匯率換算</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#111827">
 <link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
 <style>
-*{box-sizing:border-box}
-body{margin:0;font:16px/1.6 system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;color:#111;background:#eef2f7;padding-bottom:calc(68px + env(safe-area-inset-bottom))}
-header{position:sticky;top:0;z-index:5;background:#111827;color:#fff;padding:10px 14px;display:flex;align-items:baseline;gap:8px;min-height:48px}
-header h1{font-size:18px;margin:0}
-header small{color:#e5e7eb;font-size:13px}
-main{max-width:920px;margin:0 auto;padding:10px}
-.card{background:#fff;border:1.5px solid #cbd5e1;border-radius:12px;padding:12px;margin-bottom:10px}
-.card h3{margin:0 0 4px;font-size:17px}
-.lbl{font-weight:700;margin:10px 0 4px;font-size:15px}
-textarea,input,select{width:100%;font:inherit;color:#111;border:1.5px solid #475569;border-radius:8px;padding:8px;background:#fff}
-textarea{resize:vertical}
-button,.btn{font:inherit;font-size:15px;font-weight:700;min-height:40px;padding:6px 12px;border-radius:8px;border:1.5px solid #111827;background:#fff;color:#111827;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;text-decoration:none}
-button:disabled{opacity:.45}
-.primary{background:#111827;color:#fff}
-.danger{border-color:#b91c1c;color:#b91c1c}
-.big{width:100%;font-size:17px;min-height:48px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip.on{background:#111827;color:#fff}
-.hint{color:#1f2937;font-size:14px;margin-top:4px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.btns{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1.5px solid #111827;padding-bottom:env(safe-area-inset-bottom);z-index:6}
-nav button{border:0;border-radius:0;min-height:56px;font-size:16px}
-nav button.on{background:#111827;color:#fff}
-.badge{display:inline-block;padding:1px 8px;border-radius:999px;color:#fff;font-size:13px;font-weight:700;white-space:nowrap}
-details.step{background:#fff;border:1.5px solid #cbd5e1;border-left:6px solid var(--c,#475569);border-radius:10px;margin-bottom:8px}
-details.step>summary{padding:9px 12px;font-weight:700;cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-details.step>summary::-webkit-details-marker{display:none}
-details.step>summary::before{content:"▸"}
-details.step[open]>summary::before{content:"▾"}
-details.step .body{padding:0 12px 12px}
-details.plain{margin-top:6px}
-details.plain>summary{font-weight:700;cursor:pointer;padding:3px 0}
-.meta{color:#1f2937;font-size:13px}
-.md{word-break:break-word}
-.md h2,.md h3,.md h4{margin:12px 0 4px;line-height:1.4}
-.md h2{font-size:18px}.md h3{font-size:17px}.md h4{font-size:16px}
-.md p{margin:6px 0}
-.md ul,.md ol{margin:6px 0;padding-left:22px}
-.md table{border-collapse:collapse;display:block;overflow-x:auto;margin:6px 0}
-.md td,.md th{border:1px solid #64748b;padding:4px 7px;vertical-align:top}
-.md th{background:#e2e8f0}
-.md pre{background:#f1f5f9;border:1px solid #94a3b8;padding:8px;overflow-x:auto;white-space:pre-wrap;font-size:14px;border-radius:6px}
-.md code{background:#e2e8f0;padding:0 4px;border-radius:4px}
-.md blockquote{border-left:4px solid #64748b;margin:6px 0;padding:2px 10px;background:#f8fafc}
-.final{border:2.5px solid #0a7d4f}
-.final.bad{border-color:#b45309}
-.warn{background:#fffbeb;border:1.5px solid #b45309;border-radius:8px;padding:8px 10px;margin:8px 0}
-.good{background:#ecfdf5;border:1.5px solid #0a7d4f;border-radius:8px;padding:8px 10px;margin:8px 0}
-.running{background:#eff6ff;border:1.5px solid #1d4ed8;border-radius:8px;padding:10px;font-weight:700;margin-bottom:8px;display:flex;gap:10px;align-items:center}
-.spin{width:20px;height:20px;border:3px solid #bfdbfe;border-top-color:#1d4ed8;border-radius:50%;animation:sp 1s linear infinite;flex:0 0 auto}
-@keyframes sp{to{transform:rotate(360deg)}}
-.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:8px;padding-bottom:4px}
-.tabs button{flex:0 0 auto}
-.tabs button.on{background:#111827;color:#fff}
-.cols{display:none}
-.col h4{margin:0 0 6px;font-size:16px}
-.item{background:#fff;border:1.5px solid #cbd5e1;border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
-.item .t{font-weight:700;font-size:16px}
-.imgs{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
-.thumb{position:relative}
-.thumb img{width:84px;height:84px;object-fit:cover;border-radius:6px;border:1.5px solid #475569}
-.thumb button{position:absolute;top:-9px;right:-9px;min-height:28px;width:28px;padding:0;border-radius:50%;background:#b91c1c;color:#fff;border:0}
-.shot{max-width:100%;max-height:520px;border:1.5px solid #475569;border-radius:6px;display:block;margin:6px 0;cursor:zoom-in}
-.drop{border:2px dashed #475569;border-radius:10px;padding:14px;text-align:center;background:#f8fafc;margin:8px 0}
-#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:8px;display:none;z-index:30;max-width:92%;font-weight:700}
-.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;z-index:20}
-.modal{background:#fff;width:100%;max-width:720px;border-radius:14px 14px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
-.zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:40;overflow:auto;cursor:zoom-out}
-.zoom img{max-width:none;width:auto;display:block;margin:0 auto}
-ul.issues{padding-left:20px;margin:6px 0}
-ul.issues li{margin-bottom:6px}
-table.err{border-collapse:collapse;width:100%;margin:6px 0;font-size:14px}
-table.err td,table.err th{border:1px solid #94a3b8;padding:4px 6px;vertical-align:top;text-align:left}
-table.err th{background:#e2e8f0}
-.pv{font-weight:800}
-.empty{text-align:center;color:#1f2937;padding:24px 10px}
-.tbl{width:100%;border-collapse:collapse}
-.tbl td{padding:5px 4px;border-bottom:1px solid #cbd5e1}
-.tbl td:last-child{text-align:right;font-weight:700}
-.copybox{background:#f8fafc;border:1.5px solid #94a3b8;border-radius:8px;padding:8px;white-space:pre-wrap;font-size:14px;max-height:260px;overflow:auto}
-@media (min-width:1024px){
-  body{padding-bottom:0}
-  header{align-items:center;min-height:52px}
-  nav{top:0;bottom:auto;left:auto;right:12px;display:flex;background:transparent;border:0;padding:0;z-index:7}
-  nav button{min-height:52px;background:transparent;color:#e5e7eb;font-size:15px;padding:0 16px}
-  nav button.on{background:#374151;color:#fff}
-  main{max-width:1320px;padding:14px 24px}
-  .newgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:14px;align-items:start}
-  .mob{display:none!important}
-  .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
-  #toast{bottom:30px}
+:root{
+  --bg:#0b1219; --panel:#16212c; --row:#1b2834; --line:#2a3a49;
+  --act:#0e7490; --actbg:#0f3a4a; --txt:#ffffff; --sub:#c9d6e2;
+  --key:#253545; --keyop:#c2410c; --keyc:#b91c1c; --keyfn:#334155; --acc:#38bdf8; --up:#4ade80; --down:#f87171;
 }
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;overscroll-behavior:none}
+body{display:flex;flex-direction:column;position:fixed;top:0;left:0;right:0;bottom:0;overflow:hidden}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px 8px}
+header h1{font-size:22px;margin:0;flex:1}
+#upd{font-size:14px;color:var(--sub);text-align:right;line-height:1.3}
+.iconbtn{background:var(--keyfn);border:0;color:#fff;font-size:22px;width:44px;height:44px;border-radius:12px}
+main{flex:1;min-height:0;display:flex;flex-direction:column}
+.view{display:none;flex:1;min-height:0;flex-direction:column}
+.view.on{display:flex}
+nav{display:flex;background:var(--panel);border-top:1px solid var(--line);padding-bottom:max(env(safe-area-inset-bottom,0px),4px)}
+nav button{flex:1;background:none;border:0;color:var(--sub);font-size:15px;padding:8px 0 10px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button span{font-size:22px}
+nav button.on{color:var(--acc);font-weight:700}
+
+/* converter */
+#rows{flex:1;overflow-y:auto;padding:4px 10px}
+.row{display:flex;align-items:center;gap:10px;background:var(--row);border:2px solid transparent;border-radius:14px;padding:10px 12px;margin:6px 0;min-height:68px}
+.row.on{background:var(--actbg);border-color:var(--act)}
+.flag{font-size:32px;line-height:1}
+.cc{display:flex;flex-direction:column;min-width:70px}
+.cc b{font-size:22px}
+.cc small{font-size:13px;color:var(--sub)}
+.val{flex:1;text-align:right;overflow:hidden}
+.val .n{font-size:30px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.val .e{font-size:15px;color:var(--acc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{font-size:12px;background:#a16207;color:#fff;border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:middle}
+.cursor{display:inline-block;width:3px;height:28px;background:var(--acc);margin-left:2px;vertical-align:middle;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+#keypad{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:10px;background:var(--panel);border-top:1px solid var(--line)}
+#keypad button{height:58px;border:0;border-radius:12px;background:var(--key);color:#fff;font-size:28px;font-weight:600}
+#keypad button:active{filter:brightness(1.4)}
+#keypad .op{background:var(--keyop)}
+#keypad .c{background:var(--keyc)}
+#keypad .fn{background:var(--keyfn);font-size:24px}
+.toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:#000c;color:#fff;padding:10px 18px;border-radius:20px;font-size:16px;z-index:99;display:none}
+
+/* chart */
+.pad{padding:12px 14px;overflow-y:auto;flex:1}
+.pair{display:flex;align-items:center;gap:8px;background:var(--row);border-radius:14px;padding:10px}
+select,input{background:#0f1a24;color:#fff;border:1px solid var(--line);border-radius:10px;font-size:20px;padding:10px;width:100%}
+.pair select{flex:1}
+.big{font-size:34px;font-weight:700;text-align:right;margin:12px 4px 2px;font-variant-numeric:tabular-nums}
+.chg{text-align:right;font-size:17px;margin:0 4px 10px}
+.ranges{display:flex;gap:6px;margin:8px 0}
+.ranges button{flex:1;padding:10px 0;font-size:17px;border-radius:10px;border:1px solid var(--line);background:var(--row);color:#fff}
+.ranges button.on{background:var(--act);border-color:var(--act);font-weight:700}
+.chartbox{background:var(--row);border-radius:14px;padding:10px}
+.mm{display:flex;justify-content:space-between;font-size:17px;color:var(--sub);padding:2px 6px 6px}
+.mm b{color:#fff}
+canvas{width:100%;height:280px;display:block;touch-action:none}
+#chartMsg{text-align:center;color:var(--sub);font-size:16px;padding:8px}
+
+/* gold */
+.gold{background:var(--row);border-radius:14px;padding:14px;margin-bottom:10px}
+.gold .gh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.gold .gh b{font-size:21px;color:#fde047}
+.gold .gh small{font-size:14px;color:var(--sub)}
+.gold .gn{font-size:16px;color:var(--sub);margin-bottom:8px}
+.gold .gp{display:flex;gap:10px}
+.gold .gp>div{flex:1;background:#0f1a24;border-radius:10px;padding:8px 10px}
+.gold .gp span{font-size:15px;color:var(--sub)}
+.gold .gp .v{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.gold .gp .t{font-size:15px;color:var(--acc)}
+/* calculator */
+.seg{display:flex;gap:8px;padding:6px 10px}
+.seg button[data-m]{flex:1;padding:10px 0;font-size:18px;border-radius:12px;border:1px solid var(--line);background:var(--row);color:#fff}
+.seg button.on{background:var(--act);border-color:var(--act);font-weight:700}
+.cbox{flex:1;min-height:0;display:flex;flex-direction:column}
+.disp{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;padding:10px 18px;gap:6px;overflow:hidden}
+#kExpr{font-size:34px;word-break:break-all;text-align:right;line-height:1.25}
+#kRes{font-size:28px;color:var(--acc);min-height:36px;font-variant-numeric:tabular-nums}
+#kExpr.done{font-size:48px;font-weight:700}
+.kp4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px;background:var(--panel);border-top:1px solid var(--line)}
+.kp4 button{height:64px;border:0;border-radius:14px;background:var(--key);color:#fff;font-size:30px;font-weight:600}
+.kp4 button:active{filter:brightness(1.4)}
+.kp4 .op{background:var(--keyop)} .kp4 .c{background:var(--keyc)} .kp4 .fn{background:var(--keyfn)} .kp4 .eq{background:#16a34a}
+.ucats{display:flex;gap:6px;padding:4px 10px;overflow-x:auto}
+.ucats button{flex:0 0 auto;padding:9px 16px;font-size:17px;border-radius:20px;border:1px solid var(--line);background:var(--row);color:#fff}
+.ucats button.on{background:var(--act);border-color:var(--act);font-weight:700}
+.ufield{margin:8px 10px 0;background:var(--row);border:2px solid transparent;border-radius:14px;padding:10px 12px}
+.ufield.on{border-color:var(--act);background:var(--actbg)}
+.ufield select{width:auto;font-size:18px;padding:6px 10px}
+.uv{font-size:38px;font-weight:700;text-align:right;margin-top:6px;word-break:break-all;font-variant-numeric:tabular-nums}
+/* my rates / settings */
+.card{background:var(--row);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h3{margin:0 0 10px;font-size:19px;color:var(--acc)}
+.fl{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.fl>*{flex:1}
+.fl .lab{flex:0 0 auto;font-size:18px}
+.btn{width:100%;padding:14px;font-size:19px;font-weight:700;border:0;border-radius:12px;background:var(--act);color:#fff}
+.btn.sec{background:var(--keyfn)}
+.ref{font-size:16px;color:var(--sub);margin:4px 0 10px}
+.cr{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:19px}
+.cr:first-child{border-top:0}
+.cr .t{flex:1}
+.cr .t small{display:block;font-size:14px;color:var(--sub)}
+.sw{position:relative;width:54px;height:30px;flex:0 0 auto}
+.sw input{display:none}
+.sw i{position:absolute;inset:0;background:#475569;border-radius:30px;transition:.2s}
+.sw i:before{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.sw input:checked+i{background:var(--act)}
+.sw input:checked+i:before{transform:translateX(24px)}
+.del{background:var(--keyc);border:0;color:#fff;border-radius:10px;width:44px;height:40px;font-size:18px}
+.mv{background:var(--keyfn);border:0;color:#fff;border-radius:10px;width:44px;height:40px;font-size:18px}
+.set{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:19px}
+.set:first-of-type{border-top:0}
+.set select{width:auto}
+.muted{color:var(--sub);font-size:15px;line-height:1.5;white-space:pre-line}
+.modal{position:fixed;inset:0;background:#000b;display:none;z-index:50;align-items:flex-end}
+.modal.on{display:flex}
+.sheet{background:var(--panel);width:100%;max-height:85dvh;border-radius:18px 18px 0 0;display:flex;flex-direction:column}
+.sheet h3{margin:0;padding:16px;font-size:20px;display:flex;justify-content:space-between;align-items:center}
+.sheet .list{overflow-y:auto;padding:0 14px 14px}
+/* v1.3.0 黃金 */
+#gSeg button[data-g]{flex:1;padding:7px 0;font-size:16px;border-radius:12px;border:1px solid var(--line);background:var(--row);color:#fff}
+#gSeg button.on{background:var(--act);border-color:var(--act);font-weight:700}
+.gmeta{font-size:12px;color:var(--sub);line-height:1.5;margin:4px 2px 8px}
+.gt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.gt th{font-size:12px;color:var(--sub);font-weight:500;text-align:right;padding:2px 6px}
+.gt th:first-child{text-align:left}
+.gt td{padding:7px 6px;border-top:1px solid var(--line);text-align:right;vertical-align:top}
+.gt td:first-child{text-align:left}
+.gt .b{font-size:16px;font-weight:700;color:#fde047}
+.gt .n{font-size:11px;color:var(--sub);max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gt .v{font-size:17px;font-weight:700}
+.gt .t{font-size:11px;color:var(--acc)}
+.gt tr.avg td{background:#0f3a4a}
+.gt tr.avg .b{color:#f59e0b}
+.mcard{background:var(--row);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.mh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.mh b{font-size:15px}
+.mp{display:flex;justify-content:space-between;align-items:baseline;margin:2px 0 4px}
+.mp .pv{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.mp .pc{font-size:14px;font-weight:700}
+.lg{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--sub);margin-top:4px}
+.lg i{display:inline-block;width:10px;height:3px;margin-right:4px;vertical-align:middle}
+.lg b{color:#fff}
+canvas.mc{width:100%;height:110px;display:block;touch-action:none}
+/* v1.3.4 銀行價對照 */
+.bkw{background:var(--row);border-radius:12px;padding:8px 12px;margin:6px 0}
+.bkt{font-size:12px;color:var(--sub);margin-bottom:2px}
+.bk{font-size:14px;line-height:1.6;font-variant-numeric:tabular-nums}
+/* v1.3.8 下拉更新 */
+#ptr{position:fixed;left:50%;top:0;transform:translate(-50%,-60px);background:var(--act);color:#fff;font-size:15px;font-weight:700;padding:8px 18px;border-radius:0 0 14px 14px;z-index:60;transition:transform .15s;pointer-events:none}
+#newVer{display:none;position:fixed;left:10px;right:10px;top:8px;background:#16a34a;color:#fff;font-size:16px;font-weight:700;text-align:center;padding:12px;border-radius:12px;z-index:61}
+/* v1.2.1 精簡版面 */
+.seg button[data-m]{font-size:15px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+header{padding:6px 12px 4px;gap:8px}
+header h1{font-size:19px}
+#upd{font-size:12px}
+.iconbtn{width:38px;height:38px;font-size:18px;border-radius:10px}
+#rows{padding:2px 8px}
+.row{min-height:50px;padding:5px 10px;margin:4px 0;gap:8px;border-radius:12px}
+.flag{font-size:24px}
+.cc{min-width:56px}
+.cc b{font-size:17px}
+.cc small{font-size:11px}
+.val .n{font-size:23px}
+.val .e{font-size:13px}
+.cursor{height:20px;width:2px}
+#keypad{gap:6px;padding:8px}
+#keypad button{height:46px;font-size:22px;border-radius:10px}
+#keypad .fn{font-size:18px}
+nav button{font-size:12px;padding:4px 0 6px}
+nav button span{font-size:18px}
+.pad{padding:8px 12px}
+select,input{font-size:17px;padding:8px}
+.pair{padding:8px}
+.big{font-size:28px;margin:8px 4px 0}
+.chg{font-size:15px;margin:0 4px 6px}
+.ranges button{padding:7px 0;font-size:15px}
+.mm{font-size:15px}
+canvas{height:230px}
+.card{padding:12px;margin-bottom:10px}
+.card h3{font-size:17px}
+.cr{font-size:17px;padding:8px 0}
+.set{font-size:17px;padding:10px 0}
+.btn{padding:11px;font-size:17px}
+.gold{padding:10px 12px;margin-bottom:8px}
+.gold .gh b{font-size:18px}
+.gold .gn{font-size:14px;margin-bottom:6px}
+.gold .gp .v{font-size:20px}
+.gold .gp span,.gold .gp .t{font-size:13px}
+.seg{padding:4px 8px;gap:6px}
+.seg button[data-m]{padding:7px 0;font-size:16px}
+#kExpr{font-size:28px}
+#kExpr.done{font-size:38px}
+#kRes{font-size:22px;min-height:28px}
+.kp4{gap:6px;padding:8px}
+.kp4 button{height:52px;font-size:24px;border-radius:12px}
+.ucats button{padding:6px 13px;font-size:15px}
+.ufield{padding:8px 10px;margin:6px 8px 0}
+.ufield select{font-size:16px;padding:5px 8px}
+.uv{font-size:30px;margin-top:4px}
+.toast{bottom:90px;font-size:15px}
 </style>
 </head>
 <body>
-<header><h1>🧠 AI Council</h1><small id="ver"></small></header>
-<main id="main"></main>
-<nav>
-  <button id="nav-new" onclick="go('new')">✍️ 新任務</button>
-  <button id="nav-history" onclick="go('history')">📚 紀錄</button>
-  <button id="nav-settings" onclick="go('settings')">⚙️ 設定</button>
+<header>
+  <h1>匯率換算 <small id="hVer" style="font-size:12px;color:var(--sub);font-weight:500"></small></h1>
+  <div id="upd">—</div>
+  <button class="iconbtn" id="btnRefresh" title="更新匯率">↻</button>
+</header>
+
+<main>
+  <!-- 換算 -->
+  <section class="view on" id="v-conv">
+    <div id="rows"></div>
+    <div id="keypad">
+      <button class="c" data-k="C">C</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button class="op" data-k="÷">÷</button>
+      <button class="fn" data-k="BS">⌫</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button class="op" data-k="×">×</button>
+      <button class="fn" data-k="ADD">＋幣</button><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button class="op" data-k="−">−</button>
+      <button class="fn" data-k="=">=</button><button data-k="0">0</button><button data-k="00">00</button><button data-k=".">.</button><button class="op" data-k="+">+</button>
+    </div>
+  </section>
+
+  <!-- 圖表 -->
+  <section class="view" id="v-chart">
+    <div class="pad">
+      <div class="pair">
+        <select id="cFrom"></select>
+        <button class="iconbtn" id="cSwap">⇄</button>
+        <select id="cTo"></select>
+      </div>
+      <div class="fl" style="margin-top:10px"><span class="lab">金額</span><input id="cAmt" type="number" inputmode="decimal" value="1"></div>
+      <div class="big" id="cNow">—</div>
+      <div class="chg" id="cChg"></div>
+      <div class="ranges" id="ranges">
+        <button data-d="7">7日</button><button data-d="30">1月</button><button data-d="90">3月</button><button data-d="180">6月</button><button data-d="365">1年</button>
+      </div>
+      <div class="chartbox">
+        <div class="mm"><span>最低 <b id="cMin">—</b></span><span>最高 <b id="cMax">—</b></span></div>
+        <canvas id="cv"></canvas>
+        <div id="chartMsg"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 黃金 -->
+  <section class="view" id="v-gold">
+    <div class="seg" id="gSeg"><button data-g="ring" class="on">金戒指</button><button data-g="metal">貴金屬</button><button class="iconbtn" id="gRefresh" title="更新">↻</button></div>
+    <div class="pad" id="gRing">
+      <div class="gmeta" id="gUpd">—</div>
+      <div id="gList"></div>
+      <div class="gmeta">9999 素面戒指，VND/chỉ（1 chỉ＝3.75 克）。買進＝店家收購價，賣出＝你買的價。均價＝PNJ、DOJI、寶信明珠、Phú Quý、SJC 買賣中間價平均。</div>
+    </div>
+    <div class="pad" id="gMetal" style="display:none">
+      <div class="gmeta" id="mUpd">—</div>
+      <div class="mcard">
+        <div class="mh"><b>金戒指均價 vs 國際金價</b><span class="gmeta">VND/chỉ</span></div>
+        <div class="lg"><span><i style="background:#f59e0b"></i>金戒指均價 <b id="lgRing">—</b></span><span><i style="background:#fde047"></i>黃金期貨換算 <b id="lgFut">—</b></span></div>
+        <div class="gmeta" id="lgPrem"></div>
+        <canvas class="mc" id="cvCombo" style="height:190px"></canvas>
+      </div>
+      <div id="mCards"></div>
+      <div class="gmeta">資料：Yahoo 近半年日線（GC=F、SI=F、DX-Y.NYB、^TNX，延遲約 15 分）。期貨換算＝期貨價 × 當日美元/越南盾 ÷ 8.2945（1 盎司＝8.2945 chỉ）。金戒指均價從開始記錄那天起累積。</div>
+    </div>
+  </section>
+
+  <!-- 計算機 -->
+  <section class="view" id="v-calc">
+    <div class="seg"><button data-m="calc" class="on">計算機</button><button data-m="unit">單位換算</button><button class="iconbtn" id="kHist" title="歷史">🕘</button></div>
+    <div class="cbox" id="calcBox">
+      <div class="disp"><div id="kExpr"></div><div id="kRes"></div></div>
+      <div class="kp4" id="kPad">
+        <button class="c" data-k="C">C</button><button class="fn" data-k="BS">⌫</button><button class="fn" data-k="%">%</button><button class="op" data-k="÷">÷</button>
+        <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button class="op" data-k="×">×</button>
+        <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button class="op" data-k="−">−</button>
+        <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button class="op" data-k="+">+</button>
+        <button class="fn" data-k="()">( )</button><button data-k="0">0</button><button data-k=".">.</button><button class="eq" data-k="=">=</button>
+      </div>
+    </div>
+    <div class="cbox" id="unitBox" style="display:none">
+      <div class="ucats" id="uCats"></div>
+      <div class="ufield" data-i="0"><select id="u0"></select><div class="uv" id="uv0"></div></div>
+      <div class="ufield" data-i="1"><select id="u1"></select><div class="uv" id="uv1"></div></div>
+      <div style="flex:1"></div>
+      <div class="kp4" id="uPad">
+        <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button class="c" data-k="C">C</button>
+        <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button class="fn" data-k="BS">⌫</button>
+        <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button class="op" data-k="UP">↑</button>
+        <button class="fn" data-k="PM">±</button><button data-k="0">0</button><button data-k=".">.</button><button class="op" data-k="DN">↓</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 設定 -->
+  <section class="view" id="v-set">
+    <div class="pad">
+      <div class="card">
+        <h3>畫面上的貨幣</h3>
+        <div id="sList"></div>
+        <button class="btn sec" id="sAdd" style="margin-top:10px">＋ 新增貨幣</button>
+      </div>
+      <div class="card">
+        <h3>自訂匯率（銀行價）</h3>
+        <div class="fl"><select id="mFrom"></select><span class="lab">→</span><select id="mTo"></select></div>
+        <div class="fl"><span class="lab">1 <span id="mFromLbl">USD</span> =</span><input id="mRate" type="number" inputmode="decimal" placeholder="例：銀行牌告價"></div>
+        <div class="ref" id="mRef"></div>
+        <button class="btn" id="mAdd">儲存</button>
+      </div>
+      <div class="card">
+        <h3>已設定的自訂匯率</h3>
+        <div id="mList"></div>
+        <div class="muted" style="margin-top:8px">開啟的自訂匯率會直接用在「換算」頁，該貨幣旁會標「自訂」。</div>
+      </div>
+      <div class="card">
+        <h3>金價來源（Google Apps Script 網址）</h3>
+        <input id="sGas" placeholder="https://script.google.com/macros/s/.../exec">
+        <div class="fl" style="margin-top:8px"><button class="btn" id="sGasSave">儲存</button><button class="btn sec" id="sGasTest">測試連線</button></div>
+        <div class="muted" id="sGasMsg" style="word-break:break-all;font-size:13px"></div>
+        <div class="muted" style="margin-top:6px">沒填時只能查 PNJ（若 PNJ 擋住則查不到）。</div>
+      </div>
+      <div class="card">
+        <div class="set"><span>小數位數</span>
+          <select id="sPrec"><option value="auto">自動</option><option value="0">0 位</option><option value="2">2 位</option><option value="4">4 位</option></select></div>
+        <div class="set"><span>清除走勢圖快取</span><button class="del" style="width:auto;padding:0 14px" id="sClr">清除</button></div>
+      </div>
+      <div class="card muted">
+        版本 <b id="ver"></b><br>
+        匯率來源：fawazahmed0 currency-api（每日更新，中間價），備援 open.er-api.com。<br>
+        中間價與銀行買賣價會有差，要用銀行價請在上方「自訂匯率」設定。<br>
+        換算頁：長按任一貨幣可複製金額。
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav id="nav">
+  <button data-v="conv" class="on"><span>⇆</span>換算</button>
+  <button data-v="chart"><span>📈</span>圖表</button>
+  <button data-v="gold"><span>💍</span>黃金</button>
+  <button data-v="calc"><span>🧮</span>計算機</button>
+  <button data-v="set"><span>⚙</span>設定</button>
 </nav>
-<div id="modal"></div>
-<div id="toast"></div>
+
+<div class="modal" id="addModal"><div class="sheet">
+  <h3>新增貨幣 <button class="iconbtn" id="addClose">✕</button></h3>
+  <div class="list" id="addList"></div>
+</div></div>
+<div class="modal" id="histModal"><div class="sheet">
+  <h3>計算歷史 <span><button class="del" id="histClr" style="width:auto;padding:0 12px">清除</button> <button class="iconbtn" id="histClose">✕</button></span></h3>
+  <div class="list" id="histList"></div>
+</div></div>
+<div id="ptr">↓ 下拉更新</div>
+<div id="newVer"></div>
+<div class="toast" id="toast"></div>
+
 <script>
-'use strict';
-const APP_VERSION = '1.1.0';
-const FENCE = '```';
-
-/* ===================== 基本定義 ===================== */
-const P = {
-  openai:    { name: 'ChatGPT', color: '#0a7d4f' },
-  anthropic: { name: 'Claude',  color: '#c2410c' },
-  gemini:    { name: 'Gemini',  color: '#1d4ed8' }
+const VERSION = 'v1.4.4';
+const CUR = {
+  USD:['美元','🇺🇸'], TWD:['新台幣','🇹🇼'], VND:['越南盾','🇻🇳'], JPY:['日圓','🇯🇵'], CNY:['人民幣','🇨🇳'],
+  HKD:['港幣','🇭🇰'], EUR:['歐元','🇪🇺'], GBP:['英鎊','🇬🇧'], KRW:['韓元','🇰🇷'], SGD:['新加坡幣','🇸🇬'],
+  THB:['泰銖','🇹🇭'], MYR:['馬幣','🇲🇾'], PHP:['菲律賓披索','🇵🇭'], IDR:['印尼盾','🇮🇩'], INR:['印度盧比','🇮🇳'],
+  AUD:['澳幣','🇦🇺'], NZD:['紐幣','🇳🇿'], CAD:['加幣','🇨🇦'], CHF:['瑞士法郎','🇨🇭'], MOP:['澳門幣','🇲🇴'],
+  KHR:['柬埔寨瑞爾','🇰🇭'], LAK:['寮國基普','🇱🇦'], MXN:['墨西哥披索','🇲🇽'], AED:['阿聯迪拉姆','🇦🇪']
 };
-const PROVS = ['openai', 'anthropic', 'gemini'];
-const N = p => (P[p] ? P[p].name : p);
-const MODES = {
-  mutual:  { name: '互參整合', desc: '三家各自分析 → 互相參考後修正自己的分析 → 主整合者產出最終版（7 次呼叫）' },
-  relay:   { name: '接力審查', desc: '主寫 → 審查 → 依意見修正，自動來回，直到通過或達到輪數上限' },
-  compare: { name: '三方比較', desc: '三家各自獨立回答，並排查看（3 次呼叫）' },
-  quick:   { name: '快速驗證', desc: '三家回答＋裁判總結（4 次呼叫）' },
-  deep:    { name: '深度互審（舊版）', desc: '舊版模式', hidden: true }
-};
-const STATUS = {
-  running:        ['執行中', '#1d4ed8'],
-  paused:         ['已暫停', '#374151'],
-  passed:         ['✅ 驗證通過', '#0a7d4f'],
-  passed_arbiter: ['✅ 經複審通過', '#0a7d4f'],
-  unverified:     ['⚠️ 未通過驗證', '#b45309'],
-  need_evidence:  ['📎 待補資料', '#b45309'],
-  disputed:       ['⚖️ 意見分歧', '#7c3aed'],
-  needs_decision: ['❓ 待你判定', '#b45309'],
-  error:          ['❌ 中斷，可續跑', '#b91c1c'],
-  done:           ['✅ 完成', '#0a7d4f']
-};
-const VERD = {
-  PASS:          ['通過', '#0a7d4f'],
-  REVISE:        ['需修改', '#b45309'],
-  NEED_EVIDENCE: ['待補資料', '#b45309'],
-  DISAGREE:      ['有爭議', '#7c3aed'],
-  UNKNOWN:       ['無法解析', '#b91c1c']
-};
-const AUX_TYPES = ['note', 'imgprompt', 'imgcheck'];
-const ERR_TYPE = { text: '文字', number: '數字', missing: '遺漏', extra: '多餘', layout: '版面' };
+const CODES = Object.keys(CUR);
+const $ = s => document.querySelector(s);
 
-/* ===================== 提示詞 ===================== */
-const AUTHOR_SYS = `你是「主寫者」。請用繁體中文，針對使用者的問題給出完整、結構清楚的回答。
-規則：
-1. 若有原始資料（文字或圖片），所有數字、事實一律以原始資料為準，不可編造，也不可把推估寫成事實。
-2. 需要計算的地方，列出計算式。
-3. 無法從資料確認的內容，明確標註「待查證」。
-4. 直接給出內容，不要寒暄。`;
+// ---------- state ----------
+const DEF = {list:['USD','TWD','VND','JPY','CNY'], active:'TWD', expr:'1', prec:'auto', custom:[], chart:{from:'USD',to:'VND',days:30,amt:1}, myFrom:'USD', myTo:'TWD'};
+let S;
+try { S = Object.assign({}, DEF, JSON.parse(localStorage.getItem('fx_state')||'{}')); } catch(e){ S = {...DEF}; }
+const save = () => { try{ localStorage.setItem('fx_state', JSON.stringify(S)); }catch(e){} };
+let R = null; // {date, fetched, rates:{CODE: per USD}}
+try { R = JSON.parse(localStorage.getItem('fx_rates')||'null'); } catch(e){}
 
-const REVIEWER_SYS = `你是「審查者」，負責嚴格檢查另一個 AI 的回答。用繁體中文。
-檢查重點：事實錯誤、數字或計算錯誤、與原始資料不符、推論漏洞、重大遺漏、結論是否站得住。
-判定規則：
-- PASS：沒有重大問題（只剩小瑕疵也可以 PASS，小瑕疵列為 minor）。
-- REVISE：有至少一個重大問題（major），需要修改。
-- NEED_EVIDENCE：缺少關鍵資料，不向使用者索取就無法判斷。
-- DISAGREE：主寫者上一輪「不接受」你的某個重大意見，你看過他的理由後仍認為自己正確。把堅持的意見 id 列在 disputed_ids。
-不要為了挑錯而挑錯；已經修正的問題不要重複提出；主寫者理由正確時要接受。
-輸出格式：只輸出一個 JSON 區塊，不要有其他文字：
-${FENCE}json
-{"verdict":"PASS","summary":"一句話總評","issues":[{"id":1,"severity":"major","problem":"問題描述","suggestion":"修改建議"}],"evidence_needed":[],"disputed_ids":[]}
-${FENCE}
-verdict 只能是 PASS、REVISE、NEED_EVIDENCE、DISAGREE 其中之一；severity 只能是 major 或 minor。`;
+function toast(t){ const el=$('#toast'); el.textContent=t; el.style.display='block'; clearTimeout(toast.t); toast.t=setTimeout(()=>el.style.display='none',1600); }
 
-const REVISER_SYS = `你是「主寫者」，正在依照審查意見修改自己的回答。用繁體中文。
-對每一條審查意見決定 accept（接受並修改）或 reject（不接受，必須說明具體理由與依據）。
-不要盲目接受：審查者也可能錯，若原始資料支持你的版本就 reject 並說明。
-若有「第三方複審裁定」，裁定結果必須遵循。
-輸出格式：先輸出一個 JSON 區塊，接著單獨一行「===修正版===」，之後是修正後的「完整全文」（不是只寫修改處）：
-${FENCE}json
-{"responses":[{"id":1,"decision":"accept","reason":"說明"}]}
-${FENCE}
-===修正版===
-（完整修正後全文）`;
-
-const ARBITER_SYS = `你是「第三方複審」。主寫者與審查者對某些意見無法取得共識，由你獨立裁定。用繁體中文。
-以原始資料與事實為唯一依據，不偏袒任何一方。
-只輸出一個 JSON 區塊：
-${FENCE}json
-{"rulings":[{"id":1,"winner":"author","reason":"裁定理由"}],"summary":"整體說明"}
-${FENCE}
-winner 只能是 author（主寫者有理）或 reviewer（審查者有理）。`;
-
-const REFINE_SYS = `你已經獨立完成了一份分析。現在請閱讀另外兩位 AI 的分析，用繁體中文：
-1. 吸收對方正確且有價值的觀點、數據或角度，補進你的分析。
-2. 修正你自己的錯誤或遺漏。
-3. 你認為對方錯的地方不要採納。
-4. 一律以原始資料為準。
-輸出：先輸出「修正後的完整分析」（不是只寫修改處），最後加一節「## 修改說明」，條列：改了什麼、參考了誰的哪一點、哪些不採納及原因。`;
-
-const INTEGRATE_SYS = `你是「主整合者」。三位 AI 已各自分析，並互相參考後修正了自己的版本。請根據這三份修正版產出最終版本。用繁體中文，一律以原始資料為準。
-要求：
-1. 最終版要完整、可以直接使用，結構清楚。
-2. 三方一致的內容直接採用；有分歧時，依原始資料與推論品質取捨。
-3. 數字與計算要再核對一次。
-輸出：先輸出最終版全文，最後加一節「## 整合說明」，條列：主要採用誰的哪些觀點、仍有分歧之處與你的取捨理由、待查證事項。`;
-
-const CROSS_SYS = `你是審查者。請檢查另外兩位 AI 的回答，用繁體中文、Markdown 條列：
-1. 事實或數字錯誤
-2. 推論漏洞
-3. 重要遺漏
-4. 你認為最可信的論點（註明是誰的）
-若發現你自己的回答也有錯，一併指出。以原始資料為準。`;
-
-const JUDGE_SYS = `你是裁判，綜合多位 AI 的回答（以及互審意見）產出最終報告。用繁體中文，一律以原始資料為準。
-必須依序使用以下五個標題：
-## 三方共識
-## 觀點分歧
-## 數據與邏輯錯誤
-## 遺漏與待查證
-## 最終修正版
-「觀點分歧」要寫明誰主張什麼；「最終修正版」要是一份可以直接使用的完整答案。`;
-
-const IMGPROMPT_SYS = `你要撰寫一段給 ChatGPT 的「一頁式資訊圖」生圖指令。用繁體中文。
-要求：
-1. 圖上所有文字必須是繁體中文（專有名詞、英文縮寫可保留）。
-2. 逐字列出圖上要出現的標題、小標、數字、標籤、結論句，並明確要求 ChatGPT 照抄，不可改寫、不可自行增減數字。
-3. 指定版面：標題區、重點區塊、表格或圖表、結論區，以及各區塊的位置。
-4. 數字、單位、百分比、正負號必須與內容完全一致。
-5. 要求高對比、字體清楚、不要過多裝飾。
-只輸出可以直接貼給 ChatGPT 的指令本文，不要任何說明。`;
-
-const IMGCHECK_SYS = `你是圖檔校對員。以【最終版內容】為唯一標準（若有【生圖指令】，其中列出的文字也要逐字比對），逐字、逐數字檢查圖片。用繁體中文。
-檢查項目：數字、單位、百分比、正負號、錯字、簡體字或亂碼、漏掉的重點、多出來的錯誤內容、標題與標籤、表格欄位對應。
-若有【上一張的錯誤清單】，要確認是否已修正，並檢查是否出現新的錯誤。
-只輸出一個 JSON 區塊：
-${FENCE}json
-{"verdict":"PASS","summary":"一句話總評","errors":[{"id":1,"location":"位置（例如：右上表格第2列）","expected":"應為","actual":"圖上實際","type":"number"}],"fix_prompt":"可直接貼給 ChatGPT 的修正指令"}
-${FENCE}
-verdict 只能是 PASS（沒有錯誤）或 REVISE；type 只能是 text、number、missing、extra、layout。
-fix_prompt 要逐條寫明位置與正確內容，並要求 ChatGPT 其他部分完全保持不變；verdict 為 PASS 時 fix_prompt 留空字串。`;
-
-/* ===================== 設定 ===================== */
-const DEF = {
-  keys:   { openai: '', anthropic: '', gemini: '' },
-  models: { openai: '', anthropic: '', gemini: '' },
-  prices: { openai: { in: '', out: '' }, anthropic: { in: '', out: '' }, gemini: { in: '', out: '' } },
-  lists:  { openai: [], anthropic: [], gemini: [] },
-  budget: 30,
-  judgeRot: 0,
-  imgAI: 'anthropic',
-  last: { mode: 'mutual', author: 'openai', reviewer: 'anthropic', arbiter: 'gemini', rounds: 3, judge: 'rotate', lead: 'anthropic' }
-};
-function deepMerge(a, b) {
-  for (const k in b) {
-    if (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && a[k] && typeof a[k] === 'object') deepMerge(a[k], b[k]);
-    else a[k] = b[k];
-  }
-  return a;
+// ---------- rates ----------
+const API1 = d => `https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@${d}/v1/currencies/usd.json`;
+const API2 = d => `https://${d}.currency-api.pages.dev/v1/currencies/usd.json`;
+function pick(obj){ const r={}; CODES.forEach(c=>{ const v=obj[c.toLowerCase()] ?? obj[c]; if(v) r[c]=+v; }); r.USD=1; return r; }
+async function getJSON(u){ const res = await fetch(u,{cache:'no-store'}); if(!res.ok) throw new Error(res.status); return res.json(); }
+async function fetchDay(d){
+  try { return await getJSON(API1(d)); } catch(e){ return await getJSON(API2(d)); }
 }
-function loadS() {
-  try { return deepMerge(structuredClone(DEF), JSON.parse(localStorage.getItem('aic_settings') || '{}')); }
-  catch (e) { return structuredClone(DEF); }
+async function loadRates(manual){
+  if(manual) toast('更新中…');
+  try{
+    let j, date;
+    try { j = await fetchDay('latest'); date = j.date; R = {date, fetched:Date.now(), rates:pick(j.usd)}; }
+    catch(e){ j = await getJSON('https://open.er-api.com/v6/latest/USD'); R = {date:new Date(j.time_last_update_unix*1000).toISOString().slice(0,10), fetched:Date.now(), rates:pick(j.rates)}; }
+  }catch(e){}
+  // 即時匯率（Apps Script → Yahoo），蓋掉每日匯率
+  if(S.gas){
+    try{
+      const codes=[...new Set([...S.list,'VND','TWD'])].filter(c=>c!=='USD');
+      const resp=await getJSON(gasUrl('c='+codes.join(',')));
+      if(resp.items) try{ localStorage.setItem('fx_gold', JSON.stringify({fetched:Date.now(), items:resp.items, errors:resp.errors||[]})); }catch(e){}
+      const j=resp.fx||{};
+      if(!(j.rates && Object.keys(j.rates).length)){
+        if(R) R.liveErr = resp.fxErr ? '匯率程式錯誤：'+resp.fxErr : (resp.items && !resp.ver ? 'Apps Script 還是舊版：請部署 v1.4.3' : (resp.error ? 'Apps Script 錯誤：'+resp.error : '沒有匯率資料'));
+      } else {
+        if(!R) R={date:'',fetched:Date.now(),rates:{USD:1}};
+        Object.assign(R.rates, j.rates); R.fetched=Date.now();
+        const ts=Object.values(j.time||{}).filter(Boolean); R.live = ts.length ? Math.max(...ts)*1000 : Date.now();
+        R.liveMiss = j.errors||[]; R.bank = j.bank||null; R.liveErr = '';
+      }
+    }catch(e){ if(R){ R.live=null; R.liveErr='連線失敗：'+(e.message||e); } }
+  } else if(R){ R.live=null; R.liveErr='未設定 Apps Script 網址'; }
+  if(R){ if(R.liveErr) R.live=null; localStorage.setItem('fx_rates', JSON.stringify(R)); if(manual) toast(R.live?'已更新（即時）✓':'即時匯率失敗：'+R.liveErr); }
+  else if(manual) toast('無法連線，使用上次匯率');
+  showUpd(); renderConv(); renderChartNow(); renderMyRef();
 }
-let S = loadS();
-if (S.last.mode === 'deep') S.last.mode = 'mutual';
-function saveS() { localStorage.setItem('aic_settings', JSON.stringify(S)); }
+function showUpd(){
+  if(!R){ $('#upd').innerHTML='尚無匯率'; return; }
+  const f = new Date(R.fetched);
+  const hm = f.toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
+  const fmtT=t=>new Date(t).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
+  $('#upd').innerHTML = R.live ? `即時報價 ${fmtT(R.live)}<br>更新 ${hm}` : `每日匯率 ${R.date}<br>更新 ${hm}`+(R.liveErr?`<br><span style="color:#f87171">${R.liveErr}</span>`:'');
+}
+function customOf(a,b){
+  for(const c of S.custom){ if(!c.on) continue;
+    if(c.from===a && c.to===b) return c.rate;
+    if(c.from===b && c.to===a) return 1/c.rate; }
+  return null;
+}
+function rate(a,b){ // 1 a = ? b
+  const c = customOf(a,b); if(c) return c;
+  if(!R || !R.rates[a] || !R.rates[b]) return NaN;
+  return R.rates[b]/R.rates[a];
+}
 
-/* ===================== IndexedDB ===================== */
-const DB = {
-  db: null,
-  open() {
-    return new Promise((res, rej) => {
-      const r = indexedDB.open('ai-council', 1);
-      r.onupgradeneeded = () => { const d = r.result; if (!d.objectStoreNames.contains('sessions')) d.createObjectStore('sessions', { keyPath: 'id' }); };
-      r.onsuccess = () => { this.db = r.result; res(); };
-      r.onerror = () => rej(r.error);
-    });
-  },
-  req(mode, fn) {
-    return new Promise((res, rej) => {
-      const q = fn(this.db.transaction('sessions', mode).objectStore('sessions'));
-      q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error);
-    });
-  },
-  put(s) { return this.req('readwrite', st => st.put(s)); },
-  all()  { return this.req('readonly', st => st.getAll()); },
-  del(id){ return this.req('readwrite', st => st.delete(id)); }
-};
-const SESS = new Map();
-async function save(s) { s.updatedAt = Date.now(); SESS.set(s.id, s); await DB.put(JSON.parse(JSON.stringify(s))); }
+// ---------- format ----------
+const NODEC=['VND','KRW','IDR','LAK','KHR'];
+function fmt(v,c){
+  if(c&&NODEC.includes(c)&&isFinite(v)&&Math.abs(v)>=1) return Math.round(v).toLocaleString('en-US');
+  if(!isFinite(v)) return '—';
+  const p = S.prec, a = Math.abs(v);
+  if(p!=='auto') return v.toLocaleString('en-US',{minimumFractionDigits:+p,maximumFractionDigits:+p});
+  if(a===0) return '0';
+  if(a>=10000) return v.toLocaleString('en-US',{maximumFractionDigits:0});
+  if(a>=1) return v.toLocaleString('en-US',{maximumFractionDigits:2});
+  return v.toLocaleString('en-US',{maximumSignificantDigits:4, maximumFractionDigits:8});
+}
+function plain(v){ // for re-entering as expression
+  if(!isFinite(v)) return '0';
+  const a=Math.abs(v); let s = a>=1 ? v.toFixed(2) : v.toPrecision(4);
+  if(s.includes('.')) s = s.replace(/0+$/,'').replace(/\.$/,'');
+  return s;
+}
 
-/* ===================== 工具函式 ===================== */
-const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-function fmtDate(t) { const d = new Date(t); return `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; }
-function money(x) { return x == null ? '—' : '$' + x.toFixed(x < 0.1 ? 4 : 2); }
-function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toast._t); toast._t = setTimeout(() => t.style.display = 'none', 2600); }
-function badge(label, color) { return `<span class="badge" style="background:${color}">${esc(label)}</span>`; }
-function stBadge(st) { const x = STATUS[st] || [st, '#374151']; return badge(x[0], x[1]); }
-function calcCost(p, tin, tout) {
-  const pr = S.prices[p] || {}; const a = parseFloat(pr.in), b = parseFloat(pr.out);
-  if (isNaN(a) || isNaN(b)) return null;
-  return (tin * a + tout * b) / 1e6;
-}
-function totals(s) {
-  let c = 0, has = false, tin = 0, tout = 0, calls = 0;
-  for (const st of s.steps) { if (st.cost != null) { c += st.cost; has = true; } tin += st.tin || 0; tout += st.tout || 0; if (st.provider && st.status === 'ok') calls++; }
-  return { c: has ? c : null, tin, tout, calls };
-}
-function monthStats() {
-  const now = new Date(), y = now.getFullYear(), m = now.getMonth();
-  const r = { openai: 0, anthropic: 0, gemini: 0, total: 0, missing: false };
-  for (const s of SESS.values()) for (const st of s.steps) {
-    if (!st.at || !st.provider || st.status !== 'ok') continue;
-    const d = new Date(st.at); if (d.getFullYear() !== y || d.getMonth() !== m) continue;
-    if (st.cost == null) { r.missing = true; continue; }
-    r[st.provider] += st.cost; r.total += st.cost;
-  }
+// ---------- expression ----------
+const OPS = '+−×÷';
+function evalExpr(s){
+  if(!s) return 0;
+  const t = s.match(/(\d*\.?\d+|\d+\.|[+−×÷])/g) || [];
+  while(t.length && OPS.includes(t[t.length-1])) t.pop();
+  if(!t.length) return 0;
+  // pass 1: × ÷
+  const st=[+t[0]];
+  for(let i=1;i<t.length;i+=2){ const op=t[i], n=+t[i+1];
+    if(op==='×') st[st.length-1]*=n; else if(op==='÷') st[st.length-1]/=n; else st.push(op,n); }
+  let r=st[0]; for(let i=1;i<st.length;i+=2){ r = st[i]==='+' ? r+st[i+1] : r-st[i+1]; }
   return r;
 }
-async function copyText(t, msg) {
-  try { await navigator.clipboard.writeText(t); }
-  catch (e) { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
-  toast(msg || '已複製');
-}
-function zoom(src) {
-  const d = document.createElement('div'); d.className = 'zoom'; d.onclick = () => d.remove();
-  d.innerHTML = `<img src="${src}" alt="">`; document.body.appendChild(d);
+function key(k){
+  let e = S.expr;
+  const last = e.slice(-1), seg = e.split(/[+−×÷]/).pop();
+  if(k==='C') e='';
+  else if(k==='BS') e=e.slice(0,-1);
+  else if(k==='ADD'){ openAdd(); return; }
+  else if(k==='='){ e = plain(evalExpr(e)); }
+  else if(OPS.includes(k)){ if(!e) return; e = OPS.includes(last) ? e.slice(0,-1)+k : e+k; }
+  else if(k==='.'){ if(seg.includes('.')) return; e += seg==='' ? '0.' : '.'; }
+  else { if(e.length>=22) return; if(k==='00' && (seg===''||seg==='0')) k='0'; if(seg==='0') e = e.slice(0,-1); e += k; }
+  S.expr=e; save(); renderConv();
 }
 
-/* 簡易 Markdown */
-function md(src) {
-  if (!src) return '';
-  const inl = t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
-  const L = String(src).replace(/\r/g, '').split('\n'); const out = []; let i = 0;
-  const isList = l => /^\s*([-*+]|\d+[.)])\s+/.test(l);
-  const isTbl = l => /^\s*\|.*\|\s*$/.test(l);
-  while (i < L.length) {
-    const l = L[i];
-    if (/^\s*```/.test(l)) { const b = []; i++; while (i < L.length && !/^\s*```/.test(L[i])) { b.push(L[i]); i++; } i++; out.push('<pre>' + esc(b.join('\n')) + '</pre>'); continue; }
-    const h = l.match(/^(#{1,6})\s+(.*)/);
-    if (h) { const n = Math.min(h[1].length + 1, 4); out.push(`<h${n}>${inl(h[2])}</h${n}>`); i++; continue; }
-    if (isTbl(l) && i + 1 < L.length && /^\s*\|?\s*:?-{2,}/.test(L[i + 1])) {
-      const cells = r => r.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => inl(c.trim()));
-      let t = '<table><tr>' + cells(l).map(c => `<th>${c}</th>`).join('') + '</tr>'; i += 2;
-      while (i < L.length && isTbl(L[i])) { t += '<tr>' + cells(L[i]).map(c => `<td>${c}</td>`).join('') + '</tr>'; i++; }
-      out.push(t + '</table>'); continue;
+// ---------- converter ----------
+function renderConv(){
+  if(!S.list.includes(S.active)) S.active = S.list[0];
+  const amt = evalExpr(S.expr);
+  const hasOp = /[+−×÷]/.test(S.expr);
+  $('#rows').innerHTML = S.list.map(c=>{
+    const on = c===S.active;
+    let main, sub='';
+    if(on){
+      main = (S.expr ? (/[+−×÷]/.test(S.expr)?fmt(amt,c):commas(S.expr)) : '0') + '<span class="cursor"></span>';
+      if(hasOp) sub = S.expr;
+    } else {
+      main = fmt(amt*rate(S.active,c),c);
+      const cu = customOf(S.active,c);
+      if(cu) main = '<span class="badge">自訂</span>'+main;
     }
-    if (isList(l)) {
-      const ord = /^\s*\d/.test(l); const it = [];
-      while (i < L.length && isList(L[i])) { it.push(L[i].replace(/^\s*([-*+]|\d+[.)])\s+/, '')); i++; }
-      out.push((ord ? '<ol>' : '<ul>') + it.map(x => '<li>' + inl(x) + '</li>').join('') + (ord ? '</ol>' : '</ul>')); continue;
-    }
-    if (/^\s*(---+|\*\*\*+)\s*$/.test(l)) { out.push('<hr>'); i++; continue; }
-    if (/^>\s?/.test(l)) { const b = []; while (i < L.length && /^>\s?/.test(L[i])) { b.push(inl(L[i].replace(/^>\s?/, ''))); i++; } out.push('<blockquote>' + b.join('<br>') + '</blockquote>'); continue; }
-    if (!l.trim()) { i++; continue; }
-    const p = [];
-    while (i < L.length && L[i].trim() && !/^\s*```/.test(L[i]) && !/^#{1,6}\s/.test(L[i]) && !isList(L[i]) && !isTbl(L[i]) && !/^>\s?/.test(L[i])) { p.push(inl(L[i])); i++; }
-    if (!p.length) { p.push(inl(l)); i++; }
-    out.push('<p>' + p.join('<br>') + '</p>');
-  }
-  return out.join('');
+    return `<div class="row ${on?'on':''}" data-c="${c}">
+      <div class="flag">${CUR[c][1]}</div>
+      <div class="cc"><b>${c}</b><small>${CUR[c][0]}</small></div>
+      <div class="val"><div class="n">${main}</div>${sub?`<div class="e">${sub}</div>`:''}</div></div>`;
+  }).join('');
+  const cmp=S.custom.map(c=>{ const m=R&&R.rates[c.from]&&R.rates[c.to]?R.rates[c.to]/R.rates[c.from]:NaN; if(!isFinite(m)) return '';
+    const d=(c.rate/m-1)*100;
+    return `<div class="bk">🏦 1 ${c.from} = <b>${fmt(c.rate,c.to)}</b> ${c.to}　市場 ${fmt(m,c.to)}　<span style="color:${d>=0?'var(--up)':'var(--down)'}">${d>=0?'+':''}${d.toFixed(2)}%</span>${c.on?'':'（未套用）'}</div>`; }).join('');
+  const vb=R&&R.bank&&R.bank.VND; let vcb='';
+  if(vb){ const d=(vb.buyTransfer/vb.mid-1)*100;
+    vcb=`<div class="bk">🏦 Vietcombank 牌告　買入 <b>${fmt(vb.buyTransfer,'VND')}</b>　賣出 <b>${fmt(vb.sell,'VND')}</b></div>
+      <div class="bk" style="font-size:12px;color:var(--sub)">現金買入 ${fmt(vb.buyCash,'VND')}・中間價 ${fmt(vb.mid,'VND')}（App 用此價）・你賣美元約拿買入價，比中間價 <span style="color:var(--down)">${d.toFixed(2)}%</span></div>`; }
+  if(cmp||vcb) $('#rows').insertAdjacentHTML('beforeend', `<div class="bkw"><div class="bkt">銀行價 vs 市場價（1 USD → VND）</div>${vcb}${cmp}</div>`);
 }
+let pressT, pressed=false;
+$('#rows').addEventListener('pointerdown', e=>{
+  const r=e.target.closest('.row'); if(!r) return; pressed=false;
+  pressT=setTimeout(()=>{ pressed=true;
+    const c=r.dataset.c, v = c===S.active ? evalExpr(S.expr) : evalExpr(S.expr)*rate(S.active,c);
+    navigator.clipboard?.writeText(plain(v)).then(()=>toast(`已複製 ${c} ${fmt(v,c)}`)).catch(()=>{});
+  },550);
+});
+['pointerup','pointerleave','pointercancel'].forEach(ev=>$('#rows').addEventListener(ev,()=>clearTimeout(pressT)));
+$('#rows').addEventListener('click', e=>{
+  if(pressed) return;
+  const r=e.target.closest('.row'); if(!r) return; const c=r.dataset.c;
+  if(c===S.active) return;
+  const v = evalExpr(S.expr)*rate(S.active,c);
+  S.active=c; S.expr = S.expr ? (NODEC.includes(c)?String(Math.round(v)):plain(v)) : ''; save(); renderConv();
+});
+$('#keypad').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b){ navigator.vibrate?.(8); key(b.dataset.k);} });
 
-function parseJSON(t) {
-  if (!t) return null;
-  const m = t.match(/```(?:json)?\s*([\s\S]*?)```/);
-  const s = m ? m[1] : t;
-  const a = s.indexOf('{'), b = s.lastIndexOf('}');
-  if (a < 0 || b < a) return null;
-  try { return JSON.parse(s.slice(a, b + 1)); } catch (e) { return null; }
+// ---------- manage currencies ----------
+function renderSetList(){
+  $('#sList').innerHTML = S.list.map((c,i)=>`<div class="cr"><span class="flag">${CUR[c][1]}</span>
+    <div class="t">${c}<small>${CUR[c][0]}</small></div>
+    <button class="mv" data-up="${i}">↑</button><button class="mv" data-dn="${i}">↓</button>
+    <button class="del" data-rm="${c}">✕</button></div>`).join('');
 }
+$('#sList').addEventListener('click', e=>{
+  const b=e.target; const L=S.list;
+  if(b.dataset.rm){ if(L.length<=2){ toast('至少保留 2 種'); return; } S.list=L.filter(x=>x!==b.dataset.rm); }
+  else if(b.dataset.up){ const i=+b.dataset.up; if(i>0) [L[i-1],L[i]]=[L[i],L[i-1]]; }
+  else if(b.dataset.dn){ const i=+b.dataset.dn; if(i<L.length-1) [L[i+1],L[i]]=[L[i],L[i+1]]; }
+  else return;
+  save(); renderSetList(); renderConv();
+});
+function openAdd(){
+  $('#addList').innerHTML = CODES.map(c=>`<div class="cr"><span class="flag">${CUR[c][1]}</span>
+    <div class="t">${c}<small>${CUR[c][0]}</small></div>
+    <label class="sw"><input type="checkbox" data-c="${c}" ${S.list.includes(c)?'checked':''}><i></i></label></div>`).join('');
+  $('#addModal').classList.add('on');
+}
+$('#addList').addEventListener('change', e=>{
+  const c=e.target.dataset.c; if(!c) return;
+  if(e.target.checked){ if(!S.list.includes(c)) S.list.push(c); }
+  else { if(S.list.length<=2){ e.target.checked=true; toast('至少保留 2 種'); return; } S.list=S.list.filter(x=>x!==c); }
+  save(); renderSetList(); renderConv();
+});
+$('#addClose').onclick = ()=>$('#addModal').classList.remove('on');
+$('#addModal').onclick = e=>{ if(e.target.id==='addModal') $('#addModal').classList.remove('on'); };
+$('#sAdd').onclick = openAdd;
+$('#sPrec').onchange = e=>{ S.prec=e.target.value; save(); renderConv(); renderChartNow(); };
+$('#sClr').onclick = ()=>{ Object.keys(localStorage).filter(k=>k.startsWith('h:')).forEach(k=>localStorage.removeItem(k)); toast('已清除'); };
 
-/* ===================== 呼叫三家 API ===================== */
-function splitDataURL(u) { const [meta, data] = u.split(','); return { mime: (meta.match(/data:(.*?);/) || [])[1] || 'image/jpeg', data }; }
-async function apiErr(p, r) {
-  let j = {}; try { j = await r.json(); } catch (e) {}
-  const m = j?.error?.message || j?.error?.status || r.statusText || '';
-  return new Error(`${N(p)} 錯誤 ${r.status}：${m}`);
-}
-async function callAI(p, system, user, images) {
-  const key = S.keys[p], model = S.models[p];
-  if (!key) throw new Error(`${N(p)} 尚未設定 API Key`);
-  if (!model) throw new Error(`${N(p)} 尚未選擇模型`);
-  const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 300000);
-  try {
-    let r, j;
-    if (p === 'openai') {
-      r = await fetch('https://api.openai.com/v1/chat/completions', {
-        method: 'POST', signal: ctl.signal,
-        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
-        body: JSON.stringify({ model, messages: [
-          { role: 'system', content: system },
-          { role: 'user', content: [{ type: 'text', text: user }, ...images.map(u => ({ type: 'image_url', image_url: { url: u } }))] }
-        ] })
-      });
-      if (!r.ok) throw await apiErr(p, r);
-      j = await r.json();
-      return { text: j.choices?.[0]?.message?.content || '', tin: j.usage?.prompt_tokens || 0, tout: j.usage?.completion_tokens || 0 };
-    }
-    if (p === 'anthropic') {
-      r = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST', signal: ctl.signal,
-        headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
-        body: JSON.stringify({ model, max_tokens: 8192, system, messages: [
-          { role: 'user', content: [...images.map(u => { const d = splitDataURL(u); return { type: 'image', source: { type: 'base64', media_type: d.mime, data: d.data } }; }), { type: 'text', text: user }] }
-        ] })
-      });
-      if (!r.ok) throw await apiErr(p, r);
-      j = await r.json();
-      let text = (j.content || []).filter(c => c.type === 'text').map(c => c.text).join('');
-      if (j.stop_reason === 'max_tokens') text += '\n\n（⚠️ 回答過長被截斷）';
-      return { text, tin: j.usage?.input_tokens || 0, tout: j.usage?.output_tokens || 0 };
-    }
-    if (p === 'gemini') {
-      r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`, {
-        method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: [
-          { role: 'user', parts: [{ text: user }, ...images.map(u => { const d = splitDataURL(u); return { inline_data: { mime_type: d.mime, data: d.data } }; })] }
-        ] })
-      });
-      if (!r.ok) throw await apiErr(p, r);
-      j = await r.json();
-      if (j.promptFeedback?.blockReason) throw new Error(`Gemini 拒絕回答：${j.promptFeedback.blockReason}`);
-      const text = (j.candidates?.[0]?.content?.parts || []).filter(x => !x.thought).map(x => x.text || '').join('');
-      const u = j.usageMetadata || {};
-      return { text, tin: u.promptTokenCount || 0, tout: (u.candidatesTokenCount || 0) + (u.thoughtsTokenCount || 0) };
-    }
-    throw new Error('未知的 AI：' + p);
-  } catch (e) {
-    if (e.name === 'AbortError') throw new Error(`${N(p)} 逾時（超過 5 分鐘）`);
-    if (e instanceof TypeError) throw new Error(`${N(p)} 連線失敗（網路中斷，或 App 被切到背景）`);
-    throw e;
-  } finally { clearTimeout(tm); }
-}
-async function listModels(p) {
-  const key = S.keys[p]; if (!key) throw new Error('請先填 API Key');
-  let r, j;
-  if (p === 'openai') {
-    r = await fetch('https://api.openai.com/v1/models', { headers: { 'Authorization': 'Bearer ' + key } });
-    if (!r.ok) throw await apiErr(p, r); j = await r.json();
-    return (j.data || []).map(m => m.id).filter(id => /^(gpt|o\d|chatgpt)/.test(id) && !/(audio|realtime|tts|transcribe|image|search|embedding)/.test(id)).sort().reverse();
-  }
-  if (p === 'anthropic') {
-    r = await fetch('https://api.anthropic.com/v1/models?limit=100', { headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' } });
-    if (!r.ok) throw await apiErr(p, r); j = await r.json();
-    return (j.data || []).map(m => m.id);
-  }
-  r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?pageSize=200&key=${encodeURIComponent(key)}`);
-  if (!r.ok) throw await apiErr(p, r); j = await r.json();
-  return (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent') && /gemini/.test(m.name) && !/(embedding|tts|image|audio)/.test(m.name)).map(m => m.name.replace('models/', '')).sort().reverse();
-}
+// ---------- selects ----------
+const opts = CODES.map(c=>`<option value="${c}">${CUR[c][1]} ${c} ${CUR[c][0]}</option>`).join('');
+['#mFrom','#mTo'].forEach(s=>$(s).innerHTML=opts);
+const optsShort = CODES.map(c=>`<option value="${c}">${CUR[c][1]} ${c}</option>`).join('');
+['#cFrom','#cTo'].forEach(s=>$(s).innerHTML=optsShort);
 
-/* ===================== 流程引擎 ===================== */
-const okSteps = s => s.steps.filter(x => x.status === 'ok' && !AUX_TYPES.includes(x.type));
-const drafts = s => s.steps.filter(x => x.status === 'ok' && (x.type === 'draft' || x.type === 'revise'));
-const curDraft = s => { const d = drafts(s); return d[d.length - 1]; };
-const content = st => (st.type === 'revise' ? st.revised : st.text);
-function lastOk(s, type, beforeIdx) { const a = s.steps.slice(0, beforeIdx ?? s.steps.length).filter(x => x.status === 'ok' && x.type === type); return a[a.length - 1]; }
-
-function ctx(s) {
-  let t = `【使用者問題】\n${s.question || '（見原始資料）'}\n\n【原始資料】\n${(s.source || '').trim() || '（無文字資料）'}`;
-  if (s.images.length) t += `\n（另附 ${s.images.length} 張圖片，屬於原始資料）`;
-  const notes = s.steps.filter(x => x.type === 'note');
-  if (notes.length) t += '\n\n【使用者補充／指示】\n' + notes.map((n, i) => `${i + 1}. ${n.text}`).join('\n');
-  return t;
+// ---------- my rates ----------
+function renderMyRef(){
+  const a=$('#mFrom').value, b=$('#mTo').value;
+  $('#mFromLbl').textContent=a;
+  const m = R && R.rates[a] && R.rates[b] ? R.rates[b]/R.rates[a] : NaN;
+  const v = parseFloat($('#mRate').value);
+  let t = `市場中間價：1 ${a} = ${fmt(m)} ${b}`;
+  if(v>0 && isFinite(m)){ const d=(v/m-1)*100; t += `　差 ${d>=0?'+':''}${d.toFixed(2)}%`; }
+  $('#mRef').textContent = t;
 }
-function fmtIssues(a) { if (!a || !a.length) return '（無）'; return a.map(i => `#${i.id} [${i.severity === 'major' ? '重大' : '次要'}] ${i.problem || ''}${i.suggestion ? `\n   建議：${i.suggestion}` : ''}`).join('\n'); }
-function fmtResp(a) { if (!a || !a.length) return '（未逐條回應）'; return a.map(r => `#${r.id} ${r.decision === 'reject' ? '不接受' : '接受'}：${r.reason || ''}`).join('\n'); }
-function fmtRulings(a) { if (!a || !a.length) return '（無）'; return a.map(r => `#${r.id} 判 ${r.winner === 'reviewer' ? '審查者' : '主寫者'} 有理：${r.reason || ''}`).join('\n'); }
-function fmtImgErrs(a) { if (!a || !a.length) return '（無）'; return a.map(e => `#${e.id} [${ERR_TYPE[e.type] || e.type || ''}] ${e.location || ''}：應為「${e.expected || ''}」，圖上為「${e.actual || ''}」`).join('\n'); }
-
-function nextRelay(s) {
-  const ok = okSteps(s);
-  if (!drafts(s).length) return { type: 'draft' };
-  const last = ok[ok.length - 1];
-  const nRev = ok.filter(x => x.type === 'review').length;
-  const max = s.config.rounds;
-  switch (last.type) {
-    case 'draft': case 'revise': return nRev >= max ? { type: 'end', status: 'unverified' } : { type: 'review' };
-    case 'force': return { type: 'review' };
-    case 'review': {
-      const v = last.verdict;
-      if (v === 'PASS') return { type: 'end', status: 'passed' };
-      if (v === 'NEED_EVIDENCE') { const i = s.steps.indexOf(last); return s.steps.slice(i + 1).some(x => x.type === 'note') ? { type: 'review' } : { type: 'wait', status: 'need_evidence' }; }
-      if (v === 'DISAGREE') return s.config.arbiter ? { type: 'arbitrate' } : { type: 'wait', status: 'disputed' };
-      if (v === 'REVISE') return nRev >= max ? { type: 'end', status: 'unverified' } : { type: 'revise' };
-      return { type: 'wait', status: 'needs_decision' };
-    }
-    case 'arbitrate': {
-      if (!last.data || !Array.isArray(last.data.rulings)) return { type: 'wait', status: 'needs_decision' };
-      return last.data.rulings.some(r => r.winner === 'reviewer') ? { type: 'revise' } : { type: 'end', status: 'passed_arbiter' };
-    }
-  }
-  return { type: 'wait', status: 'needs_decision' };
+function renderMyList(){
+  if(!S.custom.length){ $('#mList').innerHTML='<div class="muted">尚未設定</div>'; return; }
+  $('#mList').innerHTML = S.custom.map((c,i)=>`<div class="cr">
+    <div class="t">${CUR[c.from][1]} 1 ${c.from} = ${c.rate} ${c.to} ${CUR[c.to][1]}<small>設定於 ${c.d||''}</small></div>
+    <label class="sw"><input type="checkbox" data-i="${i}" ${c.on?'checked':''}><i></i></label>
+    <button class="del" data-x="${i}">✕</button></div>`).join('');
 }
-function nextMulti(s) {
-  const ok = okSteps(s);
-  const has = (type, p) => ok.some(x => x.type === type && (!p || x.provider === p));
-  const miss = PROVS.filter(p => !has('answer', p));
-  if (miss.length) return { type: 'answers', list: miss };
-  if (s.mode === 'compare') return { type: 'end', status: 'done' };
-  if (s.mode === 'mutual') {
-    const mr = PROVS.filter(p => !has('refine', p));
-    if (mr.length) return { type: 'refine', list: mr };
-    if (!has('integrate')) return { type: 'integrate' };
-    return { type: 'end', status: 'done' };
-  }
-  if (s.mode === 'deep') { const mc = PROVS.filter(p => !has('cross', p)); if (mc.length) return { type: 'cross', list: mc }; }
-  if (!has('judge')) return { type: 'judge' };
-  return { type: 'end', status: 'done' };
-}
-const nextAction = s => (s.mode === 'relay' ? nextRelay(s) : nextMulti(s));
-
-function reviewPrompt(s) {
-  const cur = curDraft(s), v = drafts(s).length, ci = s.steps.indexOf(cur);
-  let u = ctx(s) + `\n\n【目前版本（第 ${v} 版，主寫：${N(s.config.author)}）】\n${content(cur)}`;
-  if (cur.type === 'revise') {
-    const pr = lastOk(s, 'review', ci);
-    if (pr) u += `\n\n【你上一輪的審查意見】\n${fmtIssues(pr.data?.issues)}`;
-    u += `\n\n【主寫者對各意見的回應】\n${fmtResp(cur.data?.responses)}`;
-    const ar = lastOk(s, 'arbitrate', ci);
-    if (ar && (!pr || s.steps.indexOf(ar) > s.steps.indexOf(pr))) u += `\n\n【第三方複審裁定】\n${fmtRulings(ar.data?.rulings)}`;
-  }
-  const lr = lastOk(s, 'review');
-  if (lr && lr.verdict === 'NEED_EVIDENCE' && s.steps.indexOf(lr) > ci) u += '\n\n（上一輪你要求補充資料，使用者已在【使用者補充／指示】中提供，請重新審查。）';
-  const lf = lastOk(s, 'force');
-  if (lf && s.steps.indexOf(lf) > ci) u += '\n\n（使用者要求再審一輪，請以更嚴格的標準重新檢查。）';
-  return u + '\n\n請審查目前版本，依規定只輸出 JSON。';
-}
-function revisePrompt(s) {
-  const cur = curDraft(s), rv = lastOk(s, 'review'), ar = lastOk(s, 'arbitrate');
-  let u = ctx(s) + `\n\n【目前版本（你寫的第 ${drafts(s).length} 版）】\n${content(cur)}`;
-  u += `\n\n【審查意見（審查者：${N(s.config.reviewer)}）】\n總評：${rv?.data?.summary || ''}\n${fmtIssues(rv?.data?.issues)}`;
-  if (ar && s.steps.indexOf(ar) > s.steps.indexOf(rv)) u += `\n\n【第三方複審裁定（必須遵循）】\n${fmtRulings(ar.data?.rulings)}`;
-  return u + '\n\n請依規定格式輸出：先 JSON 回應，再單獨一行「===修正版===」，接著完整全文。';
-}
-function arbPrompt(s) {
-  const cur = curDraft(s), rv = lastOk(s, 'review');
-  let u = ctx(s) + `\n\n【目前版本（主寫：${N(s.config.author)}）】\n${content(cur)}`;
-  u += `\n\n【審查者（${N(s.config.reviewer)}）意見】\n總評：${rv?.data?.summary || ''}\n${fmtIssues(rv?.data?.issues)}`;
-  u += `\n審查者堅持的爭議意見 id：${(rv?.data?.disputed_ids || []).join(', ') || '（未列出，請依主寫者不接受的項目判斷）'}`;
-  if (cur.type === 'revise') u += `\n\n【主寫者先前對意見的回應】\n${fmtResp(cur.data?.responses)}`;
-  return u + '\n\n請只針對爭議點逐一裁定，只輸出 JSON。';
-}
-const stepOf = (s, type, p) => okSteps(s).find(x => x.type === type && x.provider === p);
-const ansOf = (s, p) => (stepOf(s, 'answer', p) || {}).text || '（無）';
-const bestOf = (s, p) => (stepOf(s, 'refine', p) || stepOf(s, 'answer', p) || {}).text || '（無）';
-function refinePrompt(s, p) {
-  let u = ctx(s) + `\n\n【你（${N(p)}）第一輪的分析】\n${ansOf(s, p)}\n`;
-  PROVS.filter(q => q !== p).forEach(q => { u += `\n【${N(q)} 的分析】\n${ansOf(s, q)}\n`; });
-  return u + '\n請依指示輸出修正後的完整分析，最後附「## 修改說明」。';
-}
-function integratePrompt(s) {
-  let u = ctx(s) + '\n';
-  PROVS.forEach(p => { u += `\n【${N(p)} 互相參考後的修正版】\n${bestOf(s, p)}\n`; });
-  return u + '\n請產出最終版，最後附「## 整合說明」。';
-}
-function crossPrompt(s, p) {
-  let u = ctx(s) + '\n';
-  PROVS.filter(q => q !== p).forEach(q => { u += `\n【${N(q)} 的回答】\n${ansOf(s, q)}\n`; });
-  return u + `\n【你（${N(p)}）自己的回答】\n${ansOf(s, p)}\n\n請依指示審查。`;
-}
-function judgePrompt(s) {
-  let u = ctx(s) + '\n';
-  PROVS.forEach(p => { u += `\n【${N(p)} 的回答】\n${ansOf(s, p)}\n`; });
-  if (s.mode === 'deep') PROVS.forEach(p => { const c = stepOf(s, 'cross', p); if (c) u += `\n【${N(p)} 的互審意見】\n${c.text}\n`; });
-  return u + '\n請依五個標題輸出最終報告。';
-}
-
-async function step(s, p, system, user, meta) {
-  const t0 = Date.now();
-  try {
-    const r = await callAI(p, system, user, meta.images || s.images);
-    const st = { id: uid(), type: meta.type, provider: p, model: S.models[p], round: meta.round, text: r.text, tin: r.tin, tout: r.tout, cost: calcCost(p, r.tin, r.tout), ms: Date.now() - t0, status: 'ok', at: Date.now() };
-    if (meta.extra) Object.assign(st, meta.extra);
-    if (meta.post) meta.post(st);
-    s.steps.push(st);
-  } catch (e) {
-    s.steps.push({ id: uid(), type: meta.type, provider: p, round: meta.round, status: 'error', error: String(e.message || e), at: Date.now(), ...(meta.extra || {}) });
-  }
-  await save(s); refresh();
-}
-const postReview = st => {
-  st.data = parseJSON(st.text);
-  const v = String(st.data?.verdict || '').toUpperCase().trim();
-  st.verdict = VERD[v] && v !== 'UNKNOWN' ? v : 'UNKNOWN';
+$('#mFrom').onchange = ()=>{ S.myFrom=$('#mFrom').value; save(); renderMyRef(); };
+$('#mTo').onchange = ()=>{ S.myTo=$('#mTo').value; save(); renderMyRef(); };
+$('#mRate').oninput = renderMyRef;
+$('#mAdd').onclick = ()=>{
+  const a=$('#mFrom').value, b=$('#mTo').value, v=parseFloat($('#mRate').value);
+  if(a===b){ toast('兩種貨幣不能相同'); return; }
+  if(!(v>0)){ toast('請輸入匯率'); return; }
+  S.custom = S.custom.filter(c=>!((c.from===a&&c.to===b)||(c.from===b&&c.to===a)));
+  S.custom.push({from:a,to:b,rate:v,on:true,d:new Date().toLocaleDateString('zh-TW')});
+  save(); $('#mRate').value=''; renderMyRef(); renderMyList(); renderConv(); toast('已儲存');
 };
-const postRevise = st => {
-  const parts = st.text.split(/={3,}\s*修正版\s*={3,}/);
-  st.data = parseJSON(parts[0]) || { responses: [] };
-  st.revised = (parts.length > 1 ? parts.slice(1).join('\n') : st.text.replace(/```(?:json)?[\s\S]*?```/, '')).trim();
-};
-async function exec(s, a) {
-  const c = s.config, ok = okSteps(s);
-  const nRev = ok.filter(x => x.type === 'review').length;
-  const setCur = t => { s.current = t; refresh(); };
-  switch (a.type) {
-    case 'draft':
-      setCur(`${N(c.author)} 撰寫第 1 版…`);
-      return step(s, c.author, AUTHOR_SYS, ctx(s) + '\n\n請完成回答。', { type: 'draft' });
-    case 'review':
-      setCur(`${N(c.reviewer)} 第 ${nRev + 1} 輪審查…`);
-      return step(s, c.reviewer, REVIEWER_SYS, reviewPrompt(s), { type: 'review', round: nRev + 1, post: postReview });
-    case 'revise':
-      setCur(`${N(c.author)} 依意見修正第 ${drafts(s).length + 1} 版…`);
-      return step(s, c.author, REVISER_SYS, revisePrompt(s), { type: 'revise', post: postRevise });
-    case 'arbitrate':
-      setCur(`${N(c.arbiter)} 第三方複審中…`);
-      return step(s, c.arbiter, ARBITER_SYS, arbPrompt(s), { type: 'arbitrate', post: st => { st.data = parseJSON(st.text); } });
-    case 'answers':
-      setCur(`① 各自分析：${a.list.map(N).join('、')} 回答中…`);
-      return Promise.all(a.list.map(p => step(s, p, AUTHOR_SYS, ctx(s) + '\n\n請完成回答。', { type: 'answer' })));
-    case 'refine':
-      setCur(`② 互相參考：${a.list.map(N).join('、')} 修正中…`);
-      return Promise.all(a.list.map(p => step(s, p, REFINE_SYS, refinePrompt(s, p), { type: 'refine' })));
-    case 'integrate':
-      setCur(`③ ${N(c.lead)} 整合最終版…`);
-      return step(s, c.lead, INTEGRATE_SYS, integratePrompt(s), { type: 'integrate' });
-    case 'cross':
-      setCur(`${a.list.map(N).join('、')} 互相審查中…`);
-      return Promise.all(a.list.map(p => step(s, p, CROSS_SYS, crossPrompt(s, p), { type: 'cross' })));
-    case 'judge':
-      setCur(`${N(c.judge)} 裁判總結中…`);
-      return step(s, c.judge, JUDGE_SYS, judgePrompt(s), { type: 'judge' });
+$('#mList').addEventListener('change', e=>{ const i=e.target.dataset.i; if(i==null) return; S.custom[i].on=e.target.checked; save(); renderConv(); });
+$('#mList').addEventListener('click', e=>{ const i=e.target.dataset.x; if(i==null) return; S.custom.splice(+i,1); save(); renderMyList(); renderConv(); });
+
+// ---------- chart ----------
+let series=[], loadId=0;
+const cv=$('#cv'), ctx=cv.getContext('2d');
+function ymd(d){ return d.toISOString().slice(0,10); }
+function renderChartNow(){
+  const a=S.chart.from, b=S.chart.to, amt=+S.chart.amt||1;
+  const m = R && R.rates[a] && R.rates[b] ? R.rates[b]/R.rates[a] : NaN;
+  $('#cNow').textContent = `${fmt(amt*m,b)} ${b}`;
+}
+async function loadChart(){
+  const id=++loadId, {from:a,to:b,days} = S.chart;
+  [...$('#ranges').children].forEach(x=>x.classList.toggle('on', +x.dataset.d===days));
+  renderChartNow();
+  const step = days<=30?1 : days<=90?2 : days<=180?4 : 7;
+  const dates=[]; const t=new Date(); t.setUTCDate(t.getUTCDate()-1);
+  for(let i=0;i<days;i+=step){ const d=new Date(t); d.setUTCDate(t.getUTCDate()-i); dates.push(ymd(d)); }
+  dates.reverse();
+  const pts={}; let need=[];
+  for(const d of dates){ const c=localStorage.getItem('h:'+d); if(c) pts[d]=JSON.parse(c); else need.push(d); }
+  const draw=()=>{
+    series = dates.filter(d=>pts[d]&&pts[d][a]&&pts[d][b]).map(d=>({d, v:pts[d][b]/pts[d][a]}));
+    if(R && R.rates[a] && R.rates[b] && (!series.length || series[series.length-1].d < R.date)) series.push({d:R.date, v:R.rates[b]/R.rates[a]});
+    drawChart();
+  };
+  draw();
+  let done=0; const total=need.length;
+  $('#chartMsg').textContent = total ? `載入歷史資料 0/${total}…` : '';
+  for(let i=0;i<need.length;i+=6){
+    await Promise.all(need.slice(i,i+6).map(async d=>{
+      try{ const j=await fetchDay(d); const p=pick(j.usd); pts[d]=p; try{localStorage.setItem('h:'+d, JSON.stringify(p));}catch(e){} }catch(e){}
+      done++;
+    }));
+    if(id!==loadId) return;
+    $('#chartMsg').textContent = `載入歷史資料 ${done}/${total}…`;
+    draw();
+  }
+  if(id===loadId) $('#chartMsg').textContent = series.length<2 ? '無法取得歷史資料（請檢查網路）' : '';
+}
+let hover=-1;
+function drawChart(){
+  const dpr=devicePixelRatio||1, W=cv.clientWidth, H=cv.clientHeight;
+  cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+  const amt=+S.chart.amt||1;
+  if(series.length<2){ $('#cMin').textContent=$('#cMax').textContent='—'; $('#cChg').textContent=''; return; }
+  const vs=series.map(p=>p.v*amt), mn=Math.min(...vs), mx=Math.max(...vs);
+  $('#cMin').textContent=fmt(mn); $('#cMax').textContent=fmt(mx);
+  const ch=(vs[vs.length-1]/vs[0]-1)*100;
+  const el=$('#cChg'); el.textContent=`區間 ${ch>=0?'▲ +':'▼ '}${ch.toFixed(2)}%`; el.style.color= ch>=0?'var(--up)':'var(--down)';
+  const L=8, Rr=W-8, T=14, B=H-30, span=(mx-mn)||mx*0.001||1, lo=mn-span*0.08, hi=mx+span*0.08;
+  const X=i=>L+(Rr-L)*i/(vs.length-1), Y=v=>B-(B-T)*(v-lo)/(hi-lo);
+  ctx.font='14px system-ui'; ctx.fillStyle='#c9d6e2'; ctx.strokeStyle='#2a3a49'; ctx.lineWidth=1;
+  for(let g=0;g<=3;g++){ const v=lo+(hi-lo)*g/3, y=Y(v); ctx.beginPath(); ctx.moveTo(L,y); ctx.lineTo(Rr,y); ctx.stroke(); ctx.fillText(fmt(v), L+2, y-4); }
+  ctx.textAlign='center';
+  for(let g=0;g<4;g++){ const i=Math.round((vs.length-1)*g/3); const d=series[i].d.slice(5).replace('-','/'); ctx.textAlign= g===0?'left': g===3?'right':'center'; ctx.fillText(d, X(i), H-8); }
+  ctx.textAlign='left';
+  const grad=ctx.createLinearGradient(0,T,0,B); grad.addColorStop(0,'rgba(56,189,248,.45)'); grad.addColorStop(1,'rgba(56,189,248,0)');
+  ctx.beginPath(); vs.forEach((v,i)=>i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v)));
+  ctx.lineTo(X(vs.length-1),B); ctx.lineTo(X(0),B); ctx.closePath(); ctx.fillStyle=grad; ctx.fill();
+  ctx.beginPath(); vs.forEach((v,i)=>i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v))); ctx.strokeStyle='#38bdf8'; ctx.lineWidth=2.5; ctx.stroke();
+  if(hover>=0 && hover<vs.length){
+    const x=X(hover), y=Y(vs[hover]);
+    ctx.strokeStyle='#fff'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(x,T); ctx.lineTo(x,B); ctx.stroke();
+    ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(x,y,5,0,7); ctx.fill();
+    const txt=`${series[hover].d}  ${fmt(vs[hover])}`; ctx.font='bold 16px system-ui';
+    const w=ctx.measureText(txt).width+16, bx=Math.min(Math.max(x-w/2,L),Rr-w);
+    ctx.fillStyle='#000d'; ctx.fillRect(bx,T,w,26); ctx.fillStyle='#fff'; ctx.fillText(txt,bx+8,T+19);
   }
 }
-function finalize(s) {
-  if (s.finalManual) return;
-  if (s.mode === 'relay') { const d = curDraft(s); if (d) { s.final = content(d); s.finalStepId = d.id; } }
-  else { const j = okSteps(s).find(x => x.type === 'judge' || x.type === 'integrate'); if (j) { s.final = j.text; s.finalStepId = j.id; } }
-}
+function hoverAt(e){ if(series.length<2) return; const r=cv.getBoundingClientRect(); const f=(e.clientX-r.left-8)/(r.width-16); hover=Math.max(0,Math.min(series.length-1,Math.round(f*(series.length-1)))); drawChart(); }
+cv.addEventListener('pointerdown', e=>{ cv.setPointerCapture(e.pointerId); hoverAt(e); });
+cv.addEventListener('pointermove', e=>{ if(e.buttons||e.pointerType==='touch') hoverAt(e); });
+cv.addEventListener('pointerup', ()=>{ setTimeout(()=>{hover=-1; drawChart();},1500); });
+$('#ranges').onclick = e=>{ const d=e.target.dataset.d; if(!d) return; S.chart.days=+d; save(); hover=-1; loadChart(); };
+$('#cFrom').onchange = ()=>{ S.chart.from=$('#cFrom').value; save(); loadChart(); };
+$('#cTo').onchange = ()=>{ S.chart.to=$('#cTo').value; save(); loadChart(); };
+$('#cSwap').onclick = ()=>{ [S.chart.from,S.chart.to]=[S.chart.to,S.chart.from]; $('#cFrom').value=S.chart.from; $('#cTo').value=S.chart.to; save(); loadChart(); };
+$('#cAmt').oninput = ()=>{ S.chart.amt=parseFloat($('#cAmt').value)||1; save(); renderChartNow(); drawChart(); };
+addEventListener('resize', ()=>drawChart());
 
-const RUNNING = new Set(), PAUSE = new Set(), AUX = new Set();
-let wakeLock = null;
-async function lockWake() { try { if ('wakeLock' in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); } } catch (e) {} }
-function releaseWake() { if (!RUNNING.size && !AUX.size && wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; } }
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && (RUNNING.size || AUX.size)) lockWake(); });
-function budgetOK() {
-  const ms = monthStats();
-  return !(S.budget > 0 && ms.total >= S.budget && !confirm(`本月已用 ${money(ms.total)}，已達預算 $${S.budget}。仍要執行嗎？`));
+// ---------- gold ----------
+const PNJ_URL='https://edge-api.pnj.io/ecom-frontend/v1/get-gold-price?zone=00';
+function vnd(v){ return Math.round(v).toLocaleString('en-US'); }
+const MAIN_B=['PNJ','DOJI','寶信明珠','Phú Quý','SJC'];
+const DEFAULT_GAS='https://script.google.com/macros/s/AKfycbzV7IoB_mvdQG8uMabykdxtq8xsGWPaRR5CZUPTzcwh46_a0hivH2VPockSC48lpmjL3w/exec';
+const cleanGas=u=>(u||'').replace(/\s+/g,'').replace(/\/exec\/+$/,'/exec').replace(/\\+$/,'');
+if(S.gasVer!==5){ S.gas=DEFAULT_GAS; } S.gasVer=5; save();   // v1.4.4：改用 12/7 新部署   // v1.4.2：網址是大寫 I（像素確認），保留使用者自己貼的網址
+const gasUrl=(q)=>(S.gas=cleanGas(S.gas)||DEFAULT_GAS)+(q?(S.gas.includes('?')?'&':'?')+q:'');
+const ld=k=>{ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } };
+function twRate(){ return R && R.rates.TWD && R.rates.VND ? R.rates.TWD/R.rates.VND : NaN; }
+function ringAvg(items){ const m=(items||[]).filter(x=>MAIN_B.includes(x.brand)&&x.buy&&x.sell); return m.length? m.reduce((a,x)=>a+(x.buy+x.sell)/2,0)/m.length : NaN; }
+function renderGold(){
+  const G=ld('fx_gold');
+  if(!G){ $('#gList').innerHTML='<div class="muted">按 ↻ 取得最新金戒指價格</div>'; $('#gUpd').textContent=''; return; }
+  const tw=twRate(), twd=v=>isFinite(tw)&&v?'≈ '+Math.round(v*tw).toLocaleString('en-US')+' 台幣':'';
+  const f=new Date(G.fetched).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
+  $('#gUpd').textContent = `查詢 ${f}` + (G.errors&&G.errors.length ? `　缺：${G.errors.join('、')}` : '　五大品牌完整');
+  const items=[...G.items].sort((a,b)=>a.sell-b.sell);
+  const avg=ringAvg(items);
+  const row=it=>`<tr><td><div class="b">${it.brand}</div><div class="n">差${((it.sell/it.buy-1)*100).toFixed(1)}% · ${it.name}</div></td>
+    <td><div class="v">${vnd(it.buy)}</div><div class="t">${twd(it.buy)}</div></td>
+    <td><div class="v">${vnd(it.sell)}</div><div class="t">${twd(it.sell)}</div></td></tr>`;
+  $('#gList').innerHTML = items.length ? `<table class="gt"><tr><th>品牌</th><th>買進</th><th>賣出</th></tr>${items.map(row).join('')}
+    ${isFinite(avg)?`<tr class="avg"><td><div class="b">均價</div><div class="n">五大品牌中間價</div></td><td colspan="2"><div class="v">${vnd(avg)}</div><div class="t">${twd(avg)}</div></td></tr>`:''}</table>` : '<div class="muted">查無資料</div>';
 }
-
-async function run(s) {
-  if (RUNNING.has(s.id) || AUX.has(s.id)) return;
-  if (!budgetOK()) return;
-  RUNNING.add(s.id); PAUSE.delete(s.id); s.status = 'running';
-  await save(s); refresh(); lockWake();
-  try {
-    for (let guard = 0; guard < 40; guard++) {
-      if (PAUSE.has(s.id)) { s.status = 'paused'; break; }
-      const a = nextAction(s);
-      if (a.type === 'end') { s.status = a.status; finalize(s); break; }
-      if (a.type === 'wait') { s.status = a.status; break; }
-      const before = s.steps.filter(x => x.status === 'error').length;
-      await exec(s, a);
-      s.current = null;
-      if (s.steps.filter(x => x.status === 'error').length > before) { s.status = 'error'; break; }
-    }
-  } catch (e) {
-    s.status = 'error';
-    s.steps.push({ id: uid(), type: 'sys', status: 'error', error: String(e.message || e), at: Date.now() });
-  } finally {
-    s.current = null; RUNNING.delete(s.id); PAUSE.delete(s.id);
-    await save(s); releaseWake(); refresh();
-    if (!(V.view === 'detail' && V.sid === s.id)) toast(`「${s.title}」${(STATUS[s.status] || [''])[0]}`);
-  }
+async function loadGold(){
+  $('#gRefresh').disabled=true;
+  try{
+    let G;
+    if(S.gas){ const j=await getJSON(gasUrl()); G={fetched:Date.now(), items:j.items||[], errors:j.errors||[]}; }
+    else { const j=await getJSON(PNJ_URL); G={fetched:Date.now(), errors:['DOJI','寶信明珠','Phú Quý','SJC'],
+      items:(j.data||[]).filter(x=>/nhẫn/i.test(x.tensp)).map(x=>({brand:'PNJ',name:x.tensp,buy:x.giamua*1000,sell:x.giaban*1000}))}; }
+    localStorage.setItem('fx_gold', JSON.stringify(G)); toast('已更新 ✓');
+  }catch(e){ toast(S.gas?'查詢失敗，請檢查網路或 Apps Script':'請在設定填 Apps Script 網址'); }
+  $('#gRefresh').disabled=false; renderGold();
 }
-async function runAux(s, label, fn) {
-  if (RUNNING.has(s.id) || AUX.has(s.id)) return;
-  if (!budgetOK()) return;
-  if (!S.keys[S.imgAI] || !S.models[S.imgAI]) { toast(`請先到設定填好 ${N(S.imgAI)} 的 Key 與模型`); return; }
-  AUX.add(s.id); s.auxCurrent = label; refresh(); lockWake();
-  try { await fn(); }
-  finally { AUX.delete(s.id); s.auxCurrent = null; await save(s); releaseWake(); refresh(); }
+// ---- 貴金屬 ----
+async function loadMetals(){
+  if(!S.gas){ $('#mUpd').textContent='請先在設定填 Apps Script 網址'; return; }
+  $('#gRefresh').disabled=true; $('#mUpd').textContent='讀取中…';
+  try{
+    const j=await getJSON(gasUrl('action=metals'));
+    if(!j.metals) throw 0;
+    j.fetched=Date.now(); localStorage.setItem('fx_metals', JSON.stringify(j)); toast('已更新 ✓');
+  }catch(e){ toast('貴金屬讀取失敗（Apps Script 需更新到 v1.3.0）'); }
+  $('#gRefresh').disabled=false; renderMetals();
 }
-
-/* ---------- 圖檔：提示詞與校對 ---------- */
-const imgChecks = s => s.steps.filter(x => x.type === 'imgcheck');
-const imgPrompt = s => lastOk(s, 'imgprompt');
-function genImgPrompt(id) {
-  const s = SESS.get(id);
-  runAux(s, `${N(S.imgAI)} 撰寫生圖提示詞…`, () =>
-    step(s, S.imgAI, IMGPROMPT_SYS, `【最終版內容】\n${s.final}\n\n請撰寫一頁式資訊圖的生圖指令。`, { type: 'imgprompt', images: [] }));
-}
-let PENDING_IMG = null;
-async function setPendingImg(file) {
-  try { PENDING_IMG = await compress(file, 2400, 0.92); renderDetail(); toast('圖檔已放入，按「開始校對」'); }
-  catch (e) { toast(e.message); }
-}
-function checkImg(id) {
-  const s = SESS.get(id); if (!PENDING_IMG) return toast('請先貼上或上傳圖檔');
-  const img = PENDING_IMG; const n = imgChecks(s).filter(x => x.status === 'ok').length + 1;
-  const prevOk = imgChecks(s).filter(x => x.status === 'ok').pop();
-  const ip = imgPrompt(s);
-  let u = `【最終版內容】\n${s.final}`;
-  if (ip) u += `\n\n【生圖指令】\n${ip.text}`;
-  if (prevOk?.data) u += `\n\n【上一張的錯誤清單】\n${fmtImgErrs(prevOk.data.errors)}`;
-  u += `\n\n附圖是第 ${n} 張，請逐字逐數字校對，只輸出 JSON。`;
-  runAux(s, `${N(S.imgAI)} 校對第 ${n} 張圖…`, async () => {
-    await step(s, S.imgAI, IMGCHECK_SYS, u, { type: 'imgcheck', images: [img], extra: { image: img, num: n }, post: st => {
-      st.data = parseJSON(st.text);
-      const v = String(st.data?.verdict || '').toUpperCase();
-      st.verdict = v === 'PASS' ? 'PASS' : v === 'REVISE' ? 'REVISE' : 'UNKNOWN';
-    } });
-    const last = s.steps[s.steps.length - 1];
-    if (last.status === 'ok') PENDING_IMG = null;
+const MSYM=[['GC=F','黃金 Gold','#fde047','$','/oz',2],['SI=F','白銀 Silver','#cbd5e1','$','/oz',2],['RATIO','金銀比','#f59e0b','','',1],['DX-Y.NYB','美元指數 DXY','#c084fc','','',2],['^TNX','美債10年殖利率','#60a5fa','','%',2]];
+function renderMetals(){
+  const M=ld('fx_metals');
+  if(!M){ $('#mUpd').textContent=S.gas?'按 ↻ 讀取':'請先在設定填 Apps Script 網址'; return; }
+  const f=new Date(M.fetched).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
+  $('#mUpd').textContent=`更新 ${f}`+(M.errors&&M.errors.length?`　缺：${M.errors.join('、')}`:'　五項資料完整');
+  const ms=M.metals||{}, g=ms['GC=F'], si=ms['SI=F'], vn=ms['VND=X'];
+  // 比較圖：期貨換算 VND/chỉ
+  const vmap={}; (vn&&vn.series||[]).forEach(x=>vmap[x.d]=x.c);
+  const vdates=Object.keys(vmap).sort(); const curV = R&&R.rates.VND || (vn&&vn.price);
+  const vAt=d=>{ let v=null; for(const k of vdates){ if(k<=d) v=vmap[k]; else break; } return v||curV; };
+  const fut=(g&&g.series||[]).map(x=>({d:x.d,v:x.c*vAt(x.d)/8.2945}));
+  const ring=(M.ringHist||[]).map(x=>({d:x.d,v:x.v}));
+  const G=ld('fx_gold'), ga=G?ringAvg(G.items):NaN;
+  if(isFinite(ga)){ const d=new Date(G.fetched).toISOString().slice(0,10); if(!ring.length||ring[ring.length-1].d<d) ring.push({d,v:ga}); }
+  const lf=fut.length?fut[fut.length-1].v:NaN, lr=ring.length?ring[ring.length-1].v:NaN;
+  const chg=a=>{ if(a.length<2) return ''; const p=(a[a.length-1].v/a[a.length-2].v-1)*100, up=p>=0;
+    return ` <span style="color:${up?'var(--up)':'var(--down)'}">${up?'▲ +':'▼ '}${p.toFixed(2)}%</span>`; };
+  $('#lgFut').innerHTML=isFinite(lf)?vnd(lf)+chg(fut):'—'; $('#lgRing').innerHTML=isFinite(lr)?vnd(lr)+chg(ring):'—';
+  $('#lgPrem').textContent = isFinite(lf)&&isFinite(lr) ? `越南溢價 ${((lr/lf-1)*100).toFixed(1)}%（金戒指均價比國際金價貴多少）`+(ring.length<5?`　金戒指已記錄 ${ring.length} 天`:'') : '';
+  drawLines($('#cvCombo'),[{pts:fut,color:'#fde047',name:'期貨',mark:true},{pts:ring,color:'#f59e0b',name:'戒指',dots:ring.length<10,mark:ring.length>=5}],v=>vnd(v));
+  // 各項小卡
+  const ratio = g&&si ? (()=>{ const sm={}; si.series.forEach(x=>sm[x.d]=x.c); const pts=g.series.filter(x=>sm[x.d]).map(x=>({d:x.d,c:x.c/sm[x.d]}));
+    const p=g.price/si.price, pv=pts.length>1?pts[pts.length-2].c:null; return {price:p,pct:pv?(p/pv-1)*100:null,series:pts}; })() : null;
+  $('#mCards').innerHTML = MSYM.map(([k,nm])=>`<div class="mcard" id="mc_${k.replace(/\W/g,'')}"></div>`).join('');
+  MSYM.forEach(([k,nm,col,pre,unit,dp])=>{
+    const d = k==='RATIO'?ratio:ms[k], el=$('#mc_'+k.replace(/\W/g,''));
+    if(!d||!d.series||!d.series.length){ el.innerHTML=`<div class="mh"><b>${nm}</b></div><div class="gmeta">缺資料</div>`; return; }
+    const up=(d.pct||0)>=0, ff=v=>pre+Number(v).toLocaleString('en-US',{minimumFractionDigits:dp,maximumFractionDigits:dp});
+    el.innerHTML=`<div class="mh"><b style="color:${col}">${nm}</b><span class="gmeta">${k==='RATIO'?'黃金÷白銀':k}</span></div>
+      <div class="mp"><span class="pv">${ff(d.price)}<small style="font-size:12px;color:var(--sub)">${unit}</small></span>
+      <span class="pc" style="color:${up?'var(--up)':'var(--down)'}">${d.pct==null?'':(up?'▲ +':'▼ ')+d.pct.toFixed(2)+'%'}</span></div>
+      <canvas class="mc"></canvas>`;
+    drawLines(el.querySelector('canvas'),[{pts:d.series.map(x=>({d:x.d,v:x.c})),color:col,mark:true}],ff);
   });
 }
-function isSmallFix(d) {
-  const e = d?.errors || [];
-  return e.length > 0 && e.length <= 3 && e.every(x => x.type === 'text' || x.type === 'number');
+// 通用折線圖：lines=[{pts:[{d,v}],color,mark,dots}]
+function drawLines(cv,lines,fy){
+  cv._l=lines; cv._f=fy; paintLines(cv);
+  if(!cv._h){ cv._h=1;
+    const at=e=>{ const r=cv.getBoundingClientRect(), D=cv._dates||[]; if(D.length<2) return; const fr=(e.clientX-r.left-6)/(r.width-12); cv._hv=Math.max(0,Math.min(D.length-1,Math.round(fr*(D.length-1)))); paintLines(cv); };
+    cv.addEventListener('pointerdown',e=>{ cv.setPointerCapture(e.pointerId); at(e); });
+    cv.addEventListener('pointermove',e=>{ if(e.buttons||e.pointerType==='touch') at(e); });
+    cv.addEventListener('pointerup',()=>setTimeout(()=>{ cv._hv=null; paintLines(cv); },1500));
+  }
 }
-function imgSection(s) {
-  if (!s.final) return '';
-  const busy = RUNNING.has(s.id) || AUX.has(s.id);
-  const ip = imgPrompt(s);
-  let h = `<section class="card"><h3>🖼 一頁圖檔</h3>`;
-  h += `<div class="lbl">① 生圖提示詞（貼到 ChatGPT）</div>`;
-  if (ip) h += `<div class="copybox">${esc(ip.text)}</div><div class="btns"><button class="primary" onclick="copyText(lastOk(SESS.get('${s.id}'),'imgprompt').text,'已複製提示詞，貼到 ChatGPT')">📋 複製提示詞</button><button ${busy ? 'disabled' : ''} onclick="genImgPrompt('${s.id}')">🔄 重新產生</button></div>`;
-  else h += `<div class="btns"><button class="primary" ${busy ? 'disabled' : ''} onclick="genImgPrompt('${s.id}')">🎨 產生生圖提示詞</button></div><div class="hint">由 ${N(S.imgAI)} 根據最終版，逐字列出圖上要出現的文字與數字。</div>`;
-  const ipErr = s.steps.filter(x => x.type === 'imgprompt' && x.status === 'error').pop();
-  if (ipErr && !ip) h += `<div class="warn">${esc(ipErr.error)}</div>`;
-
-  h += `<div class="lbl">② 圖檔校對（${N(S.imgAI)} 以最終版為準逐項比對）</div>`;
-  imgChecks(s).forEach(st => {
-    if (st.status === 'error') { h += `<div class="warn">第 ${st.num || '?'} 張校對失敗：${esc(st.error)}</div>`; return; }
-    const d = st.data;
-    const vb = st.verdict === 'PASS' ? badge('通過', '#0a7d4f') : st.verdict === 'REVISE' ? badge(`${(d?.errors || []).length} 處錯誤`, '#b45309') : badge('無法解析', '#b91c1c');
-    const open = OPEN[st.id] ?? (st === imgChecks(s).filter(x => x.status === 'ok').pop());
-    let b = `<img class="shot" src="${st.image}" alt="" onclick="zoom(this.src)">${stepMeta(st)}`;
-    if (d) {
-      b += `<p><b>總評：</b>${esc(d.summary || '')}</p>`;
-      if ((d.errors || []).length) b += `<table class="err"><tr><th>#</th><th>位置</th><th>應為</th><th>圖上</th><th>類型</th></tr>${d.errors.map(e => `<tr><td>${esc(e.id)}</td><td>${esc(e.location)}</td><td><b>${esc(e.expected)}</b></td><td>${esc(e.actual)}</td><td>${esc(ERR_TYPE[e.type] || e.type || '')}</td></tr>`).join('')}</table>`;
-      if (st.verdict === 'PASS') b += '<div class="good">✅ 這張圖校對通過，可以使用。</div>';
-      else if (isSmallFix(d)) b += `<div class="warn">💡 只剩 ${d.errors.length} 處文字／數字小錯。<b>建議不要再整張重生</b>：把這張圖和錯誤清單交給 Claude 對話做局部修補，避免 ChatGPT 改出新的錯誤。</div>`;
-      if (d.fix_prompt && st.verdict !== 'PASS') b += `<div class="lbl">給 ChatGPT 的修正指令</div><div class="copybox">${esc(d.fix_prompt)}</div><div class="btns"><button class="primary" onclick="copyText(SESS.get('${s.id}').steps.find(x=>x.id==='${st.id}').data.fix_prompt,'已複製修正指令，貼到 ChatGPT')">📋 複製修正指令</button><button onclick="copyText(fmtImgErrs(SESS.get('${s.id}').steps.find(x=>x.id==='${st.id}').data.errors),'已複製錯誤清單')">📋 複製錯誤清單</button></div>`;
-    } else b += `<div class="warn">校對結果格式無法解析，原文如下。</div><div class="md">${md(st.text)}</div>`;
-    h += `<details class="step" style="--c:${P[st.provider].color}" ${open ? 'open' : ''} ontoggle="OPEN['${st.id}']=this.open"><summary>第 ${st.num} 張 ${vb}</summary><div class="body">${b}</div></details>`;
+function paintLines(cv){
+  const lines=cv._l, fy=cv._f, c=cv.getContext('2d'), dpr=devicePixelRatio||1, W=cv.clientWidth, H=cv.clientHeight;
+  if(!W) return;
+  cv.width=W*dpr; cv.height=H*dpr; c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,W,H);
+  const D=[...new Set(lines.flatMap(l=>l.pts.map(p=>p.d)))].sort(); cv._dates=D;
+  const all=lines.flatMap(l=>l.pts.map(p=>p.v)).filter(isFinite);
+  if(D.length<2||!all.length){ c.fillStyle='#c9d6e2'; c.font='13px system-ui'; c.fillText('資料不足',8,20); return; }
+  const mk=lines.some(l=>l.mark), mn=Math.min(...all), mx=Math.max(...all), sp=(mx-mn)||mx*0.01||1, lo=mn-sp*(mk?0.35:0.12), hi=mx+sp*(mk?0.3:0.15);
+  const L=6, Rr=W-6, T=14, B=H-18, idx={}; D.forEach((d,i)=>idx[d]=i);
+  const X=d=>L+(Rr-L)*idx[d]/(D.length-1), Y=v=>B-(B-T)*(v-lo)/(hi-lo);
+  c.font='11px system-ui'; c.strokeStyle='#2a3a49'; c.lineWidth=1; c.fillStyle='#93a4b8';
+  [lo+(hi-lo)*0.1,(lo+hi)/2,hi-(hi-lo)*0.1].forEach(v=>{ const y=Y(v); c.beginPath(); c.moveTo(L,y); c.lineTo(Rr,y); c.stroke(); if(!mk){ c.fillText(fy(v),L+1,y-3); } });
+  [0,Math.floor((D.length-1)/2),D.length-1].forEach((i,k)=>{ c.textAlign=k===0?'left':k===2?'right':'center'; c.fillText(D[i].slice(5).replace('-','/'),X(D[i]),H-4); });
+  c.textAlign='left';
+  lines.forEach(l=>{ if(!l.pts.length) return;
+    c.beginPath(); l.pts.forEach((p,i)=>i?c.lineTo(X(p.d),Y(p.v)):c.moveTo(X(p.d),Y(p.v))); c.strokeStyle=l.color; c.lineWidth=2; c.stroke();
+    if(l.dots||l.pts.length===1){ c.fillStyle=l.color; l.pts.forEach(p=>{ c.beginPath(); c.arc(X(p.d),Y(p.v),3,0,7); c.fill(); }); }
+    if(l.mark){ const vs=l.pts.map(p=>p.v), iH=vs.indexOf(Math.max(...vs)), iL=vs.indexOf(Math.min(...vs)), last=l.pts[l.pts.length-1];
+      [[l.pts[iH],'#f87171','高 '],[l.pts[iL],'#4ade80','低 ']].forEach(([p,col,t])=>{ const x=X(p.d),y=Y(p.v); c.fillStyle=col; c.beginPath(); c.arc(x,y,3.5,0,7); c.fill();
+        c.font='bold 11px system-ui'; const s=t+fy(p.v), w=c.measureText(s).width; c.fillText(s,Math.min(Math.max(x-w/2,L),Rr-w), t==='高 '?y-6:y+14); });
+      c.fillStyle='#fff'; c.beginPath(); c.arc(X(last.d),Y(last.v),3,0,7); c.fill(); }
   });
-  h += `<div class="drop">${PENDING_IMG ? `<img class="shot" style="margin:0 auto 8px" src="${PENDING_IMG}" alt="">` : '<div>把 ChatGPT 產生的圖<b>貼上（Ctrl+V）</b>或上傳</div>'}
-    <div class="btns" style="justify-content:center"><label class="btn">📷 ${PENDING_IMG ? '換一張' : '上傳圖檔'}<input type="file" accept="image/*" hidden onchange="this.files[0]&&setPendingImg(this.files[0])"></label>
-    ${PENDING_IMG ? `<button class="primary" ${busy ? 'disabled' : ''} onclick="checkImg('${s.id}')">🔍 開始校對第 ${imgChecks(s).filter(x => x.status === 'ok').length + 1} 張</button><button onclick="PENDING_IMG=null;renderDetail()">取消</button>` : ''}</div></div>`;
-  return h + '</section>';
+  if(cv._hv!=null){ const d=D[cv._hv], x=X(d); c.strokeStyle='#fff'; c.lineWidth=1; c.beginPath(); c.moveTo(x,T); c.lineTo(x,B); c.stroke();
+    const parts=lines.map(l=>{ const p=l.pts.find(q=>q.d===d); return p?(l.name?l.name+' ':'')+fy(p.v):null; }).filter(Boolean);
+    const s=d.slice(5)+'  '+parts.join('  '); c.font='bold 12px system-ui'; const w=c.measureText(s).width+12, bx=Math.min(Math.max(x-w/2,L),Rr-w);
+    c.fillStyle='#000d'; c.fillRect(bx,0,w,20); c.fillStyle='#fff'; c.fillText(s,bx+6,14); }
 }
-document.addEventListener('paste', e => {
-  if (V.view !== 'detail') return;
-  const t = e.target; if (t && (t.tagName === 'TEXTAREA' || t.tagName === 'INPUT')) return;
-  const s = SESS.get(V.sid); if (!s || !s.final) return;
-  const it = [...(e.clipboardData?.items || [])].find(x => x.type.startsWith('image/'));
-  if (!it) return;
-  e.preventDefault(); setPendingImg(it.getAsFile());
+let gMode='ring';
+document.querySelectorAll('#gSeg [data-g]').forEach(b=>b.onclick=()=>{
+  gMode=b.dataset.g; document.querySelectorAll('#gSeg [data-g]').forEach(x=>x.classList.toggle('on',x===b));
+  $('#gRing').style.display=gMode==='ring'?'block':'none'; $('#gMetal').style.display=gMode==='metal'?'block':'none';
+  if(gMode==='metal'){ renderMetals(); const M=ld('fx_metals'); if(!M||Date.now()-M.fetched>1800e3) loadMetals(); }
+});
+$('#gRefresh').onclick=()=>gMode==='ring'?loadGold():loadMetals();
+function saveGas(){ const v=cleanGas($('#sGas').value)||DEFAULT_GAS; $('#sGas').value=v; S.gas=v; save(); toast('已儲存'); }
+$('#sGas').onchange=saveGas;
+$('#sGasSave').onclick=()=>{ saveGas(); $('#sGasMsg').textContent='已儲存：…'+S.gas.slice(-24); };
+$('#sGasTest').onclick=async()=>{
+  saveGas(); const m=$('#sGasMsg');
+  if(!S.gas){ m.textContent='請先貼上網址'; return; }
+  m.textContent='測試中…';
+  const t0=Date.now();
+  try{
+    const r=await fetch(gasUrl('c=VND,TWD'),{cache:'no-store'});
+    const txt=await r.text(), sec=((Date.now()-t0)/1000).toFixed(1);
+    let msg=`HTTP ${r.status}・${sec} 秒\n`;
+    try{ const j=JSON.parse(txt);
+      const f=j.fx||{};
+      msg += f.rates&&f.rates.VND ? `✅ 成功：1 USD = ${Math.round(f.rates.VND).toLocaleString('en-US')} VND、${f.rates.TWD} TWD（Apps Script ${j.ver}）`
+           : j.fxErr ? '⚠️ 匯率程式錯誤：'+j.fxErr
+           : j.items ? `⚠️ 金戒指正常，但沒有匯率：Apps Script 是 ${j.ver||'舊版'}，請部署 v1.4.3` : '⚠️ '+txt.slice(0,200);
+    }catch(e){ msg += '⚠️ 不是 JSON：'+txt.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,200); }
+    m.textContent=msg;
+    if(txt.includes('"rates"')) loadRates(true);
+  }catch(e){ m.textContent=`❌ 連線失敗（${((Date.now()-t0)/1000).toFixed(1)} 秒）：${e.message||e}`; }
+};
+
+// ---------- calculator ----------
+function calcEval(src){
+  const t=src.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-'); let i=0;
+  const pk=()=>t[i];
+  function num(){ const st=i; while(i<t.length&&/[\d.]/.test(t[i])) i++; if(st===i) throw 0; return parseFloat(t.slice(st,i)); }
+  function factor(){ let neg=false; while(pk()==='-'){neg=!neg;i++;} let v;
+    if(pk()==='('){ i++; v=expr().v; if(pk()===')') i++; } else v=num();
+    let pct=false; while(pk()==='%'){ if(pct) v/=100; pct=true; i++; }
+    return {v:neg?-v:v,pct}; }
+  function term(){ let f=factor();
+    while(pk()==='*'||pk()==='/'){ const op=t[i++], g=factor(); const a=f.pct?f.v/100:f.v, b=g.pct?g.v/100:g.v; f={v:op==='*'?a*b:a/b,pct:false}; }
+    return f; }
+  function expr(){ const l=term(); let lv=l.pct?l.v/100:l.v;
+    while(pk()==='+'||pk()==='-'){ const op=t[i++], r=term(); const rv=r.pct?lv*r.v/100:r.v; lv=op==='+'?lv+rv:lv-rv; }
+    return {v:lv,pct:false}; }
+  const r=expr(); if(i<t.length) throw 0; return r.v;
+}
+const tidy=v=>Number(v.toPrecision(12));
+const fmtK=v=>!isFinite(v)?'錯誤':tidy(v).toLocaleString('en-US',{maximumFractionDigits:10});
+const commas=s=>s.replace(/\d+(\.\d*)?/g,m=>{ const [a,b]=m.split('.'); return a.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(b!==undefined?'.'+b:''); });
+let kDone=false;
+function renderCalc(){
+  const e=S.calc||'';
+  $('#kExpr').textContent = e ? commas(e) : '0';
+  $('#kExpr').classList.toggle('done', kDone);
+  let r='';
+  if(!kDone && /[+−×÷%(]/.test(e)){ try{ r='= '+fmtK(calcEval(e.replace(/[+−×÷(]+$/,''))); }catch(x){} }
+  $('#kRes').textContent=r;
+}
+function calcKey(k){
+  let e=S.calc||''; const last=e.slice(-1), seg=e.split(/[+−×÷()%]/).pop();
+  const isOp=c=>'+−×÷'.includes(c);
+  if(kDone && /^[\d.]$/.test(k)) e='';
+  kDone=false;
+  if(k==='C') e='';
+  else if(k==='BS') e=e.slice(0,-1);
+  else if(k==='='){
+    if(!e) return;
+    try{ const v=calcEval(e.replace(/[+−×÷(]+$/,'')); if(!isFinite(v)) throw 0;
+      const res=String(tidy(v));
+      S.hist=[{e,r:res},...(S.hist||[])].slice(0,20); e=res; kDone=true;
+    }catch(x){ toast('算式有誤'); return; }
+  }
+  else if(isOp(k)){
+    if(!e||last==='('){ if(k==='−') e+=k; else return; }
+    else if(isOp(last)){ if(k==='−'&&(last==='×'||last==='÷')) e+=k; else { e=e.replace(/[+−×÷]+$/,''); if(!e) return; e+=k; } }
+    else e+=k;
+  }
+  else if(k==='%'){ if(/[\d)]/.test(last)) e+='%'; else return; }
+  else if(k==='()'){
+    const open=(e.match(/\(/g)||[]).length-(e.match(/\)/g)||[]).length;
+    if(open>0 && /[\d)%]/.test(last)) e+=')';
+    else e += /[\d)%.]/.test(last) ? '×(' : '(';
+  }
+  else if(k==='.'){ if(seg.includes('.')) return; e += /\d/.test(last) ? '.' : ((/[)%]/.test(last)?'×':'')+'0.'); }
+  else { if(e.length>=40) return; if(/[)%]/.test(last)) e+='×'; if(seg==='0') e=e.slice(0,-1); e+=k; }
+  S.calc=e; save(); renderCalc();
+}
+$('#kPad').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b){ navigator.vibrate?.(8); calcKey(b.dataset.k);} });
+$('#kRes').onclick=()=>{ try{ const v=calcEval((S.calc||'').replace(/[+−×÷(]+$/,'')); navigator.clipboard?.writeText(String(tidy(v))).then(()=>toast('已複製')); }catch(x){} };
+$('#kExpr').onclick=()=>{ if(kDone) navigator.clipboard?.writeText(S.calc).then(()=>toast('已複製')); };
+function openHist(){
+  const H=S.hist||[];
+  $('#histList').innerHTML = H.length ? H.map((h,i)=>`<div class="cr" data-h="${i}"><div class="t" style="text-align:right">${commas(h.e)}<small style="font-size:22px;color:#fff">= ${fmtK(+h.r)}</small></div></div>`).join('') : '<div class="muted">尚無紀錄</div>';
+  $('#histModal').classList.add('on');
+}
+$('#kHist').onclick=openHist;
+$('#histClose').onclick=()=>$('#histModal').classList.remove('on');
+$('#histModal').onclick=e=>{ if(e.target.id==='histModal') $('#histModal').classList.remove('on'); };
+$('#histClr').onclick=()=>{ S.hist=[]; save(); openHist(); };
+$('#histList').onclick=e=>{ const r=e.target.closest('[data-h]'); if(!r) return; S.calc=S.hist[+r.dataset.h].r; kDone=true; save(); renderCalc(); $('#histModal').classList.remove('on'); };
+document.querySelectorAll('.seg [data-m]').forEach(b=>b.onclick=()=>{
+  const m=b.dataset.m; document.querySelectorAll('.seg [data-m]').forEach(x=>x.classList.toggle('on',x===b));
+  $('#calcBox').style.display=m==='calc'?'flex':'none'; $('#unitBox').style.display=m==='unit'?'flex':'none';
+  $('#kHist').style.visibility=m==='calc'?'visible':'hidden';
+  S.cmode=m; save(); if(m==='unit') renderUnit();
 });
 
-/* ===================== 畫面狀態 ===================== */
-let V = { view: 'new', sid: null, tab: null };
-const F = { question: '', source: '', images: [], ...structuredClone(DEF.last) };
-Object.assign(F, S.last);
-const OPEN = {};
+// ---------- unit converter ----------
+const UNITS={
+  weight:['重量',[['g','克',1],['kg','公斤',1000],['lb','磅',453.59237],['oz','盎司',28.349523125],['ozt','金衡盎司',31.1034768],['chi','chỉ（越南）',3.75],['luong','lượng（越南）',37.5],['qian','錢（台灣）',3.75],['liang','台兩',37.5],['jin','台斤',600],['mg','毫克',0.001]],['lb','kg']],
+  length:['長度',[['mm','毫米',.001],['cm','公分',.01],['m','公尺',1],['km','公里',1000],['in','英寸',.0254],['ft','英尺',.3048],['yd','碼',.9144],['mi','英里',1609.344],['tc','台尺',10/33]],['in','cm']],
+  area:['面積',[['m2','平方公尺',1],['ping','坪',400/121],['cm2','平方公分',1e-4],['ha','公頃',1e4],['km2','平方公里',1e6],['ft2','平方英尺',0.09290304],['acre','英畝',4046.8564224],['jia','甲',9699.17]],['ping','m2']],
+  temp:['溫度',[['C','攝氏 °C'],['F','華氏 °F'],['K','克氏 K']],['F','C']],
+  volume:['體積',[['ml','毫升',.001],['l','公升',1],['m3','立方公尺',1000],['gal','加侖（美）',3.785411784],['floz','液量盎司',0.0295735295625],['cup','杯（240mL）',.24]],['gal','l']],
+  speed:['速率',[['kmh','公里/時',1/3.6],['ms','公尺/秒',1],['mph','英里/時',0.44704],['kn','節',1852/3600]],['mph','kmh']]
+};
+S.u = S.u || {cat:'weight', sel:{}, val:'1', act:0};
+const toC={C:v=>v,F:v=>(v-32)*5/9,K:v=>v-273.15}, fromC={C:v=>v,F:v=>v*9/5+32,K:v=>v+273.15};
+function uSel(){ const c=S.u.cat; if(!S.u.sel[c]) S.u.sel[c]=[...UNITS[c][2]]; return S.u.sel[c]; }
+function uConv(v,a,b){
+  if(S.u.cat==='temp') return fromC[b](toC[a](v));
+  const U=Object.fromEntries(UNITS[S.u.cat][1].map(x=>[x[0],x[2]])); return v*U[a]/U[b];
+}
+const fmtU=v=>!isFinite(v)?'—':Number(v.toPrecision(10)).toLocaleString('en-US',{maximumFractionDigits:10});
+function renderUnit(){
+  $('#uCats').innerHTML=Object.entries(UNITS).map(([k,v])=>`<button data-c="${k}" class="${k===S.u.cat?'on':''}">${v[0]}</button>`).join('');
+  const sel=uSel(), opts=UNITS[S.u.cat][1].map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');
+  [0,1].forEach(i=>{ $('#u'+i).innerHTML=opts; $('#u'+i).value=sel[i]; });
+  const a=S.u.act, v=parseFloat(S.u.val)||0;
+  const other=uConv(v, sel[a], sel[1-a]);
+  $('#uv'+a).innerHTML=(S.u.val?commas(S.u.val):'0')+'<span class="cursor"></span>';
+  $('#uv'+(1-a)).textContent=fmtU(other);
+  document.querySelectorAll('.ufield').forEach(f=>f.classList.toggle('on',+f.dataset.i===a));
+}
+function uSwitch(i){ if(i===S.u.act) return; const sel=uSel(); const v=uConv(parseFloat(S.u.val)||0, sel[S.u.act], sel[i]); S.u.act=i; S.u.val=String(Number(v.toPrecision(10))); save(); renderUnit(); }
+$('#uCats').onclick=e=>{ const c=e.target.dataset.c; if(!c) return; S.u.cat=c; S.u.act=0; S.u.val='1'; save(); renderUnit(); };
+[0,1].forEach(i=>{ $('#u'+i).onchange=()=>{ uSel()[i]=$('#u'+i).value; save(); renderUnit(); }; });
+document.querySelectorAll('.ufield').forEach(f=>f.addEventListener('click',e=>{ if(e.target.tagName!=='SELECT') uSwitch(+f.dataset.i); }));
+$('#uPad').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return; navigator.vibrate?.(8);
+  const k=b.dataset.k; let v=S.u.val;
+  if(k==='UP') return uSwitch(0); if(k==='DN') return uSwitch(1);
+  if(k==='C') v=''; else if(k==='BS') v=v.slice(0,-1);
+  else if(k==='PM') v = v.startsWith('-')?v.slice(1):'-'+v;
+  else if(k==='.'){ if(v.includes('.')) return; v += /\d$/.test(v)?'.':'0.'; }
+  else { if(v.replace('-','').length>=15) return; if(v==='0') v=''; if(v==='-0') v='-'; v+=k; }
+  S.u.val=v; save(); renderUnit();
+});
 
-function go(view) { V.view = view; if (view !== 'detail') V.sid = null; render(); window.scrollTo(0, 0); }
-function openS(id) { if (V.sid !== id) PENDING_IMG = null; V = { view: 'detail', sid: id, tab: null }; render(); window.scrollTo(0, 0); }
-function refresh() { if (V.view === 'detail') renderDetail(); else if (V.view === 'history') renderHistory(); else if (V.view === 'settings') renderSettings(); }
-function render() {
-  ['new', 'history', 'settings'].forEach(k => document.getElementById('nav-' + k).classList.toggle('on', V.view === k || (k === 'history' && V.view === 'detail')));
-  if (V.view === 'new') renderNew(); else if (V.view === 'history') renderHistory(); else if (V.view === 'settings') renderSettings(); else renderDetail();
-}
-const $main = () => document.getElementById('main');
+// ---------- nav ----------
+let chartLoaded=false;
+$('#nav').onclick = e=>{
+  const b=e.target.closest('button'); if(!b) return; const v=b.dataset.v;
+  [...$('#nav').children].forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on', x.id==='v-'+v));
+  if(v==='chart'){ if(!chartLoaded){ chartLoaded=true; loadChart(); } else drawChart(); }
+  if(v==='set'){ renderSetList(); renderMyRef(); renderMyList(); }
+  if(v==='calc'){ renderCalc(); renderUnit(); }
+  if(v==='gold'){ if(gMode==='metal'){ renderMetals(); } else { renderGold(); const G=ld('fx_gold'); if(!G||Date.now()-G.fetched>1800e3) loadGold(); } }
+};
+$('#btnRefresh').onclick = ()=>loadRates(true);
 
-/* ---------- 新任務 ---------- */
-function provSelect(field, withNone) {
-  const opts = (withNone ? [['', '不啟用']] : []).concat(PROVS.map(p => [p, N(p)]));
-  return `<select onchange="F.${field}=this.value;renderNew()">${opts.map(([v, t]) => `<option value="${v}" ${(F[field] || '') === v ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
+// ---------- init ----------
+$('#ver').textContent=VERSION; $('#hVer').textContent=VERSION;
+if(S.cmode==='unit') document.querySelector('.seg [data-m="unit"]').click();
+$('#sPrec').value=S.prec; $('#sGas').value=S.gas||'';
+$('#cFrom').value=S.chart.from; $('#cTo').value=S.chart.to; $('#cAmt').value=S.chart.amt;
+$('#mFrom').value=S.myFrom; $('#mTo').value=S.myTo;
+showUpd(); renderConv();
+// 超過 1 小時才自動更新
+const STALE=()=>S.gas?900e3:3600e3;
+if(!R || Date.now()-R.fetched > STALE()) loadRates(false);
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && R && Date.now()-R.fetched > STALE()) loadRates(false); });
+let swReg=null;
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').then(r=>swReg=r).catch(()=>{}); }
+
+// ---------- 版本檢查 ＋ 下拉更新 ----------
+async function remoteVersion(){
+  try{ const t=await (await fetch('index.html?v='+Date.now(),{cache:'no-store'})).text(); const m=t.match(/const VERSION = '([^']+)'/); return m?m[1]:null; }catch(e){ return null; }
 }
-function renderNew() {
-  const m = F.mode; let cfg = '', est = '';
-  if (m === 'relay') {
-    cfg = `<div class="row"><div><div class="lbl" style="margin-top:0">主寫</div>${provSelect('author')}</div><div><div class="lbl" style="margin-top:0">審查</div>${provSelect('reviewer')}</div></div>
-      <div class="lbl">意見分歧時的第三方複審</div>${provSelect('arbiter', true)}
-      <div class="lbl">最多審查輪數</div><div class="chips">${[1, 2, 3, 5].map(n => `<button class="chip ${+F.rounds === n ? 'on' : ''}" onclick="F.rounds=${n};renderNew()">${n} 輪</button>`).join('')}</div>`;
-    est = `呼叫次數：最少 2 次（一次通過），最多 ${2 * F.rounds} 次${F.arbiter ? '，有分歧時另加複審' : ''}`;
-    if (F.author === F.reviewer) est += '<br><b style="color:#b91c1c">⚠️ 主寫和審查不能是同一家</b>';
-  } else if (m === 'mutual') {
-    cfg = `<div class="lbl" style="margin-top:0">③ 主整合者（產出最終版）</div>${provSelect('lead')}`;
-    est = '呼叫次數：7 次（各自分析 3＋互相參考 3＋整合 1）';
-  } else if (m === 'quick') {
-    cfg = `<div class="lbl" style="margin-top:0">裁判</div><select onchange="F.judge=this.value;renderNew()">${[['rotate', '輪流（每次換一家）']].concat(PROVS.map(p => [p, N(p)])).map(([v, t]) => `<option value="${v}" ${F.judge === v ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
-    est = '呼叫次數：4 次';
-  } else est = '呼叫次數：3 次';
-  $main().innerHTML = `<div class="newgrid"><div>
-  <section class="card"><div class="lbl" style="margin-top:0">模式</div>
-    <div class="chips">${Object.entries(MODES).filter(([, x]) => !x.hidden).map(([k, x]) => `<button class="chip ${m === k ? 'on' : ''}" onclick="F.mode='${k}';renderNew()">${x.name}</button>`).join('')}</div>
-    <div class="hint">${MODES[m].desc}</div></section>
-  <section class="card">
-    <div class="lbl" style="margin-top:0">問題／要 AI 做的事</div>
-    <textarea rows="3" oninput="F.question=this.value" placeholder="例如：請分析這份報告的數據、計算與推論是否正確">${esc(F.question)}</textarea>
-    <div class="lbl">原始資料（選填，可貼長文；也可直接貼上截圖）</div>
-    <textarea rows="8" oninput="F.source=this.value" onpaste="pasteImg(event)" placeholder="貼上報告、數據、上一個 AI 的回答……">${esc(F.source)}</textarea>
-    <div class="imgs">${F.images.map((u, i) => `<div class="thumb"><img src="${u}" alt=""><button onclick="F.images.splice(${i},1);renderNew()">✕</button></div>`).join('')}</div>
-    <label class="btn">📷 加入圖片<input type="file" accept="image/*" multiple hidden onchange="addImgs(this.files)"></label>
-  </section></div><div>
-  <section class="card">${cfg}<div class="hint">${est}</div></section>
-  <button class="primary big" onclick="start()">▶ 開始</button></div></div>`;
+async function applyUpdate(){
+  $('#newVer').textContent='更新中…';
+  try{ if(swReg) await swReg.update(); }catch(e){}
+  try{ const ks=await caches.keys(); await Promise.all(ks.map(k=>caches.delete(k))); }catch(e){}
+  location.reload();
 }
-function compress(file, M = 2000, q = 0.9) {
-  return new Promise((res, rej) => {
-    const img = new Image(), url = URL.createObjectURL(file);
-    img.onload = () => {
-      let w = img.width, h = img.height;
-      if (Math.max(w, h) > M) { const r = M / Math.max(w, h); w = Math.round(w * r); h = Math.round(h * r); }
-      const c = document.createElement('canvas'); c.width = w; c.height = h;
-      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.drawImage(img, 0, 0, w, h);
-      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', q));
-    };
-    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('圖片讀取失敗')); };
-    img.src = url;
+async function checkVersion(){
+  const v=await remoteVersion();
+  if(v && v!==VERSION){ const b=$('#newVer'); b.textContent=`有新版本 ${v}（目前 ${VERSION}），點此更新`; b.style.display='block'; b.onclick=applyUpdate; return v; }
+  return null;
+}
+setTimeout(checkVersion, 2500);
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) checkVersion(); });
+
+async function pullRefresh(){
+  const p=$('#ptr'); p.textContent='更新中…'; p.style.transform='translate(-50%,0)';
+  const v=await remoteVersion();
+  if(v && v!==VERSION){ p.textContent=`更新到 ${v}…`; return applyUpdate(); }
+  const view=document.querySelector('.view.on').id;
+  const jobs=[loadRates(false)];
+  if(view==='v-gold') jobs.push(gMode==='ring'?loadGold():loadMetals());
+  if(view==='v-chart') jobs.push(loadChart());
+  await Promise.allSettled(jobs);
+  p.textContent=`已是最新 ${VERSION} ✓`;
+  setTimeout(()=>{ p.style.transform='translate(-50%,-60px)'; },900);
+}
+(function(){
+  let y0=null, dy=0, sc=null;
+  const SKIP='#keypad,.kp4,canvas,input,select,.modal';
+  document.addEventListener('touchstart',e=>{
+    if(e.touches.length!==1 || e.target.closest(SKIP)){ y0=null; return; }
+    sc=e.target.closest('#rows,.pad,.disp,.sheet .list');
+    if(sc && sc.scrollTop>0){ y0=null; return; }
+    y0=e.touches[0].clientY; dy=0;
+  },{passive:true});
+  document.addEventListener('touchmove',e=>{
+    if(y0==null) return;
+    dy=e.touches[0].clientY-y0;
+    if(sc && sc.scrollTop>0){ y0=null; return; }
+    const p=$('#ptr');
+    if(dy>10){ p.textContent = dy>80 ? '↑ 放開更新' : '↓ 下拉更新'; p.style.transform=`translate(-50%,${Math.min(dy,80)-60}px)`; }
+  },{passive:true});
+  document.addEventListener('touchend',()=>{
+    if(y0==null) return; y0=null;
+    if(dy>80) pullRefresh(); else $('#ptr').style.transform='translate(-50%,-60px)';
   });
-}
-async function addImgs(files) { for (const f of files) { try { F.images.push(await compress(f)); } catch (e) { toast(e.message); } } renderNew(); }
-function pasteImg(e) {
-  const items = [...(e.clipboardData?.items || [])].filter(it => it.type.startsWith('image/'));
-  if (!items.length) return;
-  e.preventDefault();
-  Promise.all(items.map(it => compress(it.getAsFile()))).then(us => { F.images.push(...us); renderNew(); });
-}
-function needProvs(c, mode) { return mode === 'relay' ? [c.author, c.reviewer, c.arbiter].filter(Boolean) : PROVS; }
-async function start() {
-  const q = F.question.trim();
-  if (!q && !F.source.trim() && !F.images.length) return toast('請先輸入問題或資料');
-  if (F.mode === 'relay' && F.author === F.reviewer) return toast('主寫和審查不能是同一家');
-  let judge = F.judge;
-  if (F.mode === 'quick' && judge === 'rotate') { judge = PROVS[S.judgeRot % 3]; S.judgeRot++; }
-  const config = { author: F.author, reviewer: F.reviewer, arbiter: F.arbiter || null, rounds: +F.rounds, judge, lead: F.lead };
-  const miss = needProvs(config, F.mode).filter(p => !S.keys[p] || !S.models[p]);
-  if (miss.length) { toast(`請先到設定填好 ${miss.map(N).join('、')} 的 Key 與模型`); return go('settings'); }
-  const s = { id: uid(), createdAt: Date.now(), updatedAt: Date.now(), title: (q || F.source.trim() || '圖片分析').split('\n')[0].slice(0, 40), mode: F.mode, question: q, source: F.source, images: [...F.images], config, steps: [], status: 'running', final: null };
-  S.last = { mode: F.mode, author: F.author, reviewer: F.reviewer, arbiter: F.arbiter, rounds: +F.rounds, judge: F.judge, lead: F.lead }; saveS();
-  await save(s);
-  F.question = ''; F.source = ''; F.images = [];
-  openS(s.id);
-  run(s);
-}
-
-/* ---------- 紀錄 ---------- */
-function renderHistory() {
-  const list = [...SESS.values()].sort((a, b) => b.createdAt - a.createdAt);
-  $main().innerHTML = list.length ? list.map(s => {
-    const t = totals(s);
-    return `<div class="item" onclick="openS('${s.id}')"><div class="t">${esc(s.title)}</div>
-      <div class="meta">${(MODES[s.mode] || { name: s.mode }).name}　${fmtDate(s.createdAt)}　${money(t.c)}</div><div style="margin-top:4px">${stBadge(s.status)}${imgChecks(s).some(x => x.verdict === 'PASS') ? ' ' + badge('🖼 圖檔通過', '#0a7d4f') : ''}</div></div>`;
-  }).join('') : '<div class="empty">還沒有紀錄。到「新任務」開始第一次分析。</div>';
-}
-
-/* ---------- 詳細頁 ---------- */
-function stepTitle(s, st) {
-  const n = st.provider ? N(st.provider) : '';
-  switch (st.type) {
-    case 'draft': return `第 1 版 · ${n} 主寫`;
-    case 'revise': return `第 ${drafts(s).indexOf(st) + 1} 版（依審查修正）· ${n}`;
-    case 'review': return `第 ${st.round || '?'} 輪審查 · ${n}`;
-    case 'arbitrate': return `第三方複審裁定 · ${n}`;
-    case 'answer': return `① ${n} 各自分析`;
-    case 'refine': return `② ${n} 參考他人後的修正版`;
-    case 'integrate': return `③ 最終整合 · ${n}`;
-    case 'cross': return `${n} 的互審意見`;
-    case 'judge': return `裁判總結 · ${n}`;
-    case 'imgprompt': return `生圖提示詞 · ${n}`;
-    case 'imgcheck': return `圖檔校對第 ${st.num || '?'} 張 · ${n}`;
-    case 'note': return '📎 你的補充／指示';
-    case 'force': return '🔁 你要求再審一輪';
-    default: return '系統';
-  }
-}
-function stepMeta(st) {
-  if (!st.provider || st.status !== 'ok') return '';
-  return `<div class="meta">${esc(st.model || '')}　輸入 ${st.tin} / 輸出 ${st.tout} tokens　${money(st.cost)}　${(st.ms / 1000).toFixed(0)} 秒</div>`;
-}
-function reviewBody(s, st, isLast) {
-  let h = '';
-  if (st.data) {
-    h += `<p><b>總評：</b>${esc(st.data.summary || '')}</p>`;
-    const is = st.data.issues || [];
-    if (is.length) h += '<ul class="issues">' + is.map(i => `<li>${badge(i.severity === 'major' ? '重大' : '次要', i.severity === 'major' ? '#b91c1c' : '#475569')} <b>#${esc(i.id)}</b> ${esc(i.problem)}${i.suggestion ? `<br><span class="meta">建議：${esc(i.suggestion)}</span>` : ''}</li>`).join('') + '</ul>';
-    const ev = st.data.evidence_needed || [];
-    if (ev.length) h += `<div class="warn"><b>需要你補充：</b><ul class="issues">${ev.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
-    if ((st.data.disputed_ids || []).length) h += `<p class="meta">堅持的爭議意見：#${st.data.disputed_ids.map(esc).join('、#')}</p>`;
-  } else h += `<div class="warn">審查結果格式無法解析，以下是原文。請你直接改判。</div><div class="md">${md(st.text)}</div>`;
-  if (st.originalVerdict) h += `<p class="meta">原判定：${VERD[st.originalVerdict]?.[0] || st.originalVerdict}，已由你改判</p>`;
-  if (isLast && !RUNNING.has(s.id)) h += `<div class="btns"><button onclick="override('${s.id}','${st.id}','PASS')">✅ 改判通過</button><button onclick="override('${s.id}','${st.id}','REVISE')">✏️ 改判需修改</button></div>`;
-  return h;
-}
-function stepCard(s, st, opts = {}) {
-  const color = st.provider ? P[st.provider].color : '#475569';
-  let title = stepTitle(s, st), extra = '', body = '';
-  if (st.status === 'error') { title = '❌ ' + title + ' 失敗'; body = `<div class="warn">${esc(st.error)}</div><p class="meta">按「續跑」會從這一步重新執行。</p>`; }
-  else if (st.type === 'review') { extra = badge(VERD[st.verdict]?.[0] || st.verdict, VERD[st.verdict]?.[1] || '#475569'); body = reviewBody(s, st, opts.isLastReview); }
-  else if (st.type === 'revise') {
-    const rs = st.data?.responses || [];
-    if (rs.length) body += '<p><b>對審查意見的回應：</b></p><ul class="issues">' + rs.map(r => `<li>${badge(r.decision === 'reject' ? '不接受' : '接受', r.decision === 'reject' ? '#7c3aed' : '#0a7d4f')} <b>#${esc(r.id)}</b> ${esc(r.reason)}</li>`).join('') + '</ul>';
-    body += `<details class="plain" ${opts.isLatestDraft ? 'open' : ''}><summary>📄 修正後全文</summary><div class="md">${md(st.revised)}</div></details>`;
-  }
-  else if (st.type === 'arbitrate') {
-    if (st.data) { body = `<p>${esc(st.data.summary || '')}</p><ul class="issues">` + (st.data.rulings || []).map(r => `<li>${badge(r.winner === 'reviewer' ? '審查者有理' : '主寫者有理', r.winner === 'reviewer' ? '#b45309' : '#0a7d4f')} <b>#${esc(r.id)}</b> ${esc(r.reason)}</li>`).join('') + '</ul>'; }
-    else body = `<div class="warn">複審結果無法解析，原文如下。</div><div class="md">${md(st.text)}</div>`;
-  }
-  else if (st.type === 'note') body = `<p>${esc(st.text).replace(/\n/g, '<br>')}</p>`;
-  else if (st.type === 'force') body = '<p>已追加一輪審查。</p>';
-  else body = `<div class="md">${md(st.text)}</div>`;
-  if (st.status === 'ok' && ['draft', 'revise', 'answer', 'refine', 'judge', 'integrate'].includes(st.type)) body += `<div class="btns"><button onclick="pickFinal('${s.id}','${st.id}')">${s.finalStepId === st.id ? '⭐ 目前的最終版' : '☆ 選為最終版'}</button></div>`;
-  const open = OPEN[st.id] ?? !!opts.defOpen;
-  return `<details class="step" style="--c:${color}" ${open ? 'open' : ''} ontoggle="OPEN['${st.id}']=this.open"><summary>${esc(title)} ${extra}</summary><div class="body">${stepMeta(st)}${body}</div></details>`;
-}
-function finalCard(s) {
-  if (!s.final) return '';
-  const bad = s.status === 'unverified' || s.status === 'disputed';
-  const src = s.steps.find(x => x.id === s.finalStepId);
-  let h = `<section class="card final ${bad ? 'bad' : ''}"><h3>${bad ? '⚠️ 目前版本（尚未通過驗證）' : '⭐ 最終版本'}${s.finalManual ? '（你選定）' : ''}</h3>`;
-  if (src && src.provider) h += `<div class="meta">來源：${esc(stepTitle(s, src))}</div>`;
-  if (s.status === 'unverified') {
-    const rv = lastOk(s, 'review');
-    const majors = (rv?.data?.issues || []).filter(i => i.severity === 'major');
-    h += `<div class="warn">已達 ${s.config.rounds} 輪上限，仍有未解決的問題，不能視為驗證通過。${majors.length ? '<ul class="issues">' + majors.map(i => `<li><b>#${esc(i.id)}</b> ${esc(i.problem)}</li>`).join('') + '</ul>' : ''}可以「多跑一輪」，或補充資料後再審。</div>`;
-  }
-  h += `<div class="md">${md(s.final)}</div><div class="btns"><button class="primary" onclick="copyText(SESS.get('${s.id}').final,'已複製最終版')">📋 複製最終版</button><button onclick="exportMD('${s.id}')">⬇️ 匯出 Markdown</button></div></section>`;
-  return h;
-}
-function waitHint(s) {
-  if (RUNNING.has(s.id)) return '';
-  const lr = lastOk(s, 'review');
-  switch (s.status) {
-    case 'need_evidence': {
-      const ev = lr?.data?.evidence_needed || [];
-      return `<div class="warn"><b>審查者需要更多資料才能判斷。</b>${ev.length ? '<ul class="issues">' + ev.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>' : ''}請按「補充資料」，送出後會自動重新審查。</div>`;
-    }
-    case 'disputed': return '<div class="warn"><b>雙方意見分歧，未啟用第三方複審。</b>請在最後一輪審查直接改判，或補充指示後續跑。</div>';
-    case 'needs_decision': return '<div class="warn"><b>AI 回覆的格式無法判讀。</b>請在最後一輪直接改判（通過／需修改），或按「續跑」重試。</div>';
-    case 'paused': return '<div class="warn">已暫停。可以補充資料或指示，再按「續跑」。</div>';
-    case 'error': return '<div class="warn">流程中斷（網路、背景執行或 API 錯誤）。已完成的步驟都有保存，按「續跑」會從中斷處繼續。</div>';
-  }
-  return '';
-}
-function controls(s) {
-  const b = [];
-  if (RUNNING.has(s.id)) b.push(`<button onclick="pauseS('${s.id}')">⏸ 暫停（本步完成後）</button>`);
-  else if (!AUX.has(s.id)) {
-    const n = nextAction(s);
-    if (n.type !== 'end' && n.type !== 'wait') b.push(`<button class="primary" onclick="resumeS('${s.id}')">▶ 續跑</button>`);
-    if (s.mode === 'relay') {
-      b.push(`<button onclick="noteModal('${s.id}')">📎 補充資料／指示</button>`);
-      if (['passed', 'passed_arbiter', 'unverified'].includes(s.status)) b.push(`<button onclick="moreRound('${s.id}')">🔁 多跑一輪</button>`);
-    }
-    b.push(`<button class="danger" onclick="delS('${s.id}')">🗑 刪除</button>`);
-  }
-  return `<div class="btns">${b.join('')}</div>`;
-}
-function multiProcess(s) {
-  const ok = s.steps.filter(x => !AUX_TYPES.includes(x.type));
-  const per = p => ok.filter(x => x.provider === p && ['answer', 'refine', 'cross'].includes(x.type));
-  const finalSteps = ok.filter(x => ['integrate', 'judge'].includes(x.type) || x.type === 'sys');
-  const latestOf = p => { const l = per(p).filter(x => x.status === 'ok'); return l[l.length - 1]; };
-  const tabs = PROVS.map(p => [p, N(p)]);
-  if (finalSteps.length) tabs.push(['final', s.mode === 'mutual' ? '③ 整合過程' : '⚖️ 裁判']);
-  if (!V.tab || !tabs.some(x => x[0] === V.tab)) V.tab = tabs[0][0];
-  const list = V.tab === 'final' ? finalSteps : per(V.tab);
-  let h = '<h3 style="margin:14px 4px 6px">過程紀錄</h3>';
-  h += `<div class="mob"><div class="tabs">${tabs.map(([k, n]) => `<button class="${V.tab === k ? 'on' : ''}" onclick="V.tab='${k}';renderDetail()">${n}</button>`).join('')}</div>`;
-  h += list.map(st => stepCard(s, st, { defOpen: V.tab === 'final' || st === latestOf(V.tab) || st.status === 'error' })).join('') || '<div class="empty">尚未產生</div>';
-  h += '</div>';
-  h += `<div class="cols">${PROVS.map(p => `<div class="col"><h4 style="color:${P[p].color}">${N(p)}</h4>${per(p).map(st => stepCard(s, st, { defOpen: st === latestOf(p) || st.status === 'error' })).join('') || '<div class="empty">尚未產生</div>'}</div>`).join('')}</div>`;
-  h += `<div class="cols" style="grid-template-columns:1fr">${finalSteps.map(st => stepCard(s, st, { defOpen: false })).join('')}</div>`;
-  return h;
-}
-function renderDetail() {
-  const s = SESS.get(V.sid); if (!s) return go('history');
-  const keepY = window.scrollY;
-  const t = totals(s), c = s.config;
-  const pv = p => `<span class="pv" style="color:${P[p].color}">${N(p)}</span>`;
-  const cfgLine = s.mode === 'relay' ? `主寫 ${pv(c.author)} → 審查 ${pv(c.reviewer)}　複審 ${c.arbiter ? pv(c.arbiter) : '不啟用'}　最多 ${c.rounds} 輪`
-    : s.mode === 'mutual' ? `三家各自分析 → 互相參考 → 主整合 ${pv(c.lead)}`
-    : s.mode === 'compare' ? '三家獨立回答' : `裁判 ${pv(c.judge)}`;
-  let h = `<div class="btns" style="margin-top:0"><button onclick="go('history')">‹ 紀錄</button></div>
-  <section class="card"><h3>${esc(s.title)}</h3>
-    <div style="margin:2px 0">${stBadge(s.status)} <span class="meta">${(MODES[s.mode] || { name: s.mode }).name}　${fmtDate(s.createdAt)}</span></div>
-    <div class="meta">${cfgLine}</div>
-    <div class="meta">已呼叫 ${t.calls} 次　輸入 ${t.tin} / 輸出 ${t.tout} tokens　費用 ${money(t.c)}</div>
-    <details class="plain"><summary>📝 原始問題與資料</summary><p><b>問題：</b>${esc(s.question).replace(/\n/g, '<br>') || '—'}</p>${s.source ? `<div class="md" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:8px;max-height:320px;overflow:auto">${md(s.source)}</div>` : ''}${s.images.length ? `<div class="imgs">${s.images.map(u => `<div class="thumb"><img src="${u}" alt="" onclick="zoom(this.src)"></div>`).join('')}</div>` : ''}</details>
-    ${controls(s)}
-  </section>`;
-  const cur = (RUNNING.has(s.id) && s.current) || (AUX.has(s.id) && s.auxCurrent);
-  if (cur) h += `<div class="running"><div class="spin"></div><div>${esc(cur)}<div class="meta">畫面會保持亮著；切到背景可能中斷，回來按「續跑」即可。</div></div></div>`;
-  h += waitHint(s);
-  h += finalCard(s);
-  h += imgSection(s);
-  if (s.mode === 'relay') {
-    const reviews = s.steps.filter(x => x.status === 'ok' && x.type === 'review');
-    const lastRev = reviews[reviews.length - 1];
-    const ok = okSteps(s); const lastMeaning = ok[ok.length - 1];
-    const latest = curDraft(s);
-    h += '<h3 style="margin:14px 4px 6px">過程紀錄</h3>';
-    h += s.steps.filter(x => x.type !== 'imgprompt' && x.type !== 'imgcheck').map(st => stepCard(s, st, {
-      isLastReview: st === lastRev && lastMeaning === lastRev,
-      isLatestDraft: st === latest && !s.final,
-      defOpen: st === lastRev || st.status === 'error' || st.type === 'note' || (st === latest && !s.final)
-    })).join('') || '<div class="empty">準備中…</div>';
-  } else h += multiProcess(s);
-  $main().innerHTML = h;
-  window.scrollTo(0, keepY);
-}
-
-/* ---------- 詳細頁操作 ---------- */
-function resumeS(id) { const s = SESS.get(id); if (s) run(s); }
-function pauseS(id) { PAUSE.add(id); toast('這一步完成後會暫停'); }
-async function override(id, stId, v) {
-  const s = SESS.get(id); const st = s.steps.find(x => x.id === stId);
-  if (!st.originalVerdict) st.originalVerdict = st.verdict;
-  st.verdict = v; s.finalManual = false;
-  await save(s); run(s);
-}
-async function moreRound(id) {
-  const s = SESS.get(id); s.config.rounds++;
-  const ok = okSteps(s); const last = ok[ok.length - 1];
-  if (last && ((last.type === 'review' && last.verdict === 'PASS') || last.type === 'arbitrate')) s.steps.push({ id: uid(), type: 'force', status: 'ok', at: Date.now() });
-  s.finalManual = false;
-  await save(s); run(s);
-}
-async function pickFinal(id, stId) {
-  const s = SESS.get(id); const st = s.steps.find(x => x.id === stId);
-  s.final = content(st); s.finalStepId = st.id; s.finalManual = true;
-  await save(s); renderDetail(); toast('已設為最終版');
-}
-function noteModal(id) {
-  document.getElementById('modal').innerHTML = `<div class="modal-bg" onclick="if(event.target===this)closeModal()"><div class="modal">
-    <h3 style="margin-top:0">📎 補充資料／指示</h3>
-    <p class="hint" style="margin-top:0">會加入之後每一輪的提示中。例如：補上缺的數據、指出某個錯誤、要求審查聚焦某一點。</p>
-    <textarea id="noteTxt" rows="7"></textarea>
-    <div class="btns"><button class="primary" onclick="addNote('${id}')">送出</button><button onclick="closeModal()">取消</button></div></div></div>`;
-  setTimeout(() => document.getElementById('noteTxt')?.focus(), 50);
-}
-function closeModal() { document.getElementById('modal').innerHTML = ''; }
-async function addNote(id) {
-  const t = document.getElementById('noteTxt').value.trim(); if (!t) return toast('請輸入內容');
-  const s = SESS.get(id);
-  s.steps.push({ id: uid(), type: 'note', status: 'ok', text: t, at: Date.now() });
-  closeModal(); await save(s);
-  if (s.status === 'need_evidence') run(s);
-  else { renderDetail(); toast('已加入，按「續跑」或「多跑一輪」時生效'); }
-}
-function stepText(s, st) {
-  if (st.status === 'error') return `（失敗）${st.error}`;
-  if (st.type === 'review') return st.data ? `判定：${VERD[st.verdict]?.[0]}\n總評：${st.data.summary || ''}\n${fmtIssues(st.data.issues)}` : st.text;
-  if (st.type === 'revise') return `回應：\n${fmtResp(st.data?.responses)}\n\n${st.revised}`;
-  if (st.type === 'arbitrate') return st.data ? `${st.data.summary || ''}\n${fmtRulings(st.data.rulings)}` : st.text;
-  if (st.type === 'imgcheck') return st.data ? `判定：${st.verdict === 'PASS' ? '通過' : '需修改'}\n總評：${st.data.summary || ''}\n${fmtImgErrs(st.data.errors)}${st.data.fix_prompt ? `\n\n修正指令：\n${st.data.fix_prompt}` : ''}` : st.text;
-  if (st.type === 'force') return '要求再審一輪';
-  return st.text || '';
-}
-function exportMD(id) {
-  const s = SESS.get(id), t = totals(s);
-  let m = `# ${s.title}\n\n- 模式：${(MODES[s.mode] || { name: s.mode }).name}\n- 時間：${fmtDate(s.createdAt)}\n- 狀態：${(STATUS[s.status] || [s.status])[0]}\n- 費用：${money(t.c)}（${t.calls} 次呼叫）\n\n## 問題\n\n${s.question}\n\n`;
-  if (s.source) m += `## 原始資料\n\n${s.source}\n\n`;
-  if (s.final) m += `## 最終版本\n\n${s.final}\n\n`;
-  m += '## 過程紀錄\n\n' + s.steps.map(st => `### ${stepTitle(s, st)}\n\n${stepText(s, st)}\n`).join('\n');
-  download(m, `AI_Council_${fmtDate(s.createdAt).replace(/[/: ]/g, '')}.md`, 'text/markdown');
-}
-function download(text, name, type) {
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type + ';charset=utf-8' }));
-  a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-}
-async function delS(id) {
-  if (!confirm('確定刪除這筆紀錄？')) return;
-  await DB.del(id); SESS.delete(id); go('history');
-}
-
-/* ---------- 設定 ---------- */
-function renderSettings() {
-  const ms = monthStats();
-  $main().innerHTML = `<div class="newgrid"><div>` + PROVS.map(p => {
-    const list = S.lists[p] || [];
-    const opts = list.includes(S.models[p]) || !S.models[p] ? list : [S.models[p], ...list];
-    const modelField = opts.length
-      ? `<select onchange="S.models.${p}=this.value;saveS()"><option value="">— 請選擇 —</option>${opts.map(m => `<option ${m === S.models[p] ? 'selected' : ''}>${esc(m)}</option>`).join('')}</select>`
-      : `<input value="${esc(S.models[p])}" placeholder="先按上方按鈕載入，或直接輸入模型名稱" onchange="S.models.${p}=this.value.trim();saveS()">`;
-    return `<section class="card"><h3 style="color:${P[p].color}">${N(p)}</h3>
-      <div class="lbl">API Key</div>
-      <div style="display:flex;gap:6px"><input id="key_${p}" type="password" autocomplete="off" value="${esc(S.keys[p])}" onchange="S.keys.${p}=this.value.trim();saveS()"><button onclick="const i=document.getElementById('key_${p}');i.type=i.type==='password'?'text':'password'">👁</button></div>
-      <div class="btns"><button onclick="loadModels('${p}')">🔌 連線測試並載入模型</button></div>
-      <div class="lbl">模型</div>${modelField}
-      <div class="row"><div><div class="lbl">輸入單價（$／百萬 tokens）</div><input type="number" step="0.01" inputmode="decimal" value="${esc(S.prices[p].in)}" onchange="S.prices.${p}.in=this.value;saveS()"></div>
-      <div><div class="lbl">輸出單價（$／百萬 tokens）</div><input type="number" step="0.01" inputmode="decimal" value="${esc(S.prices[p].out)}" onchange="S.prices.${p}.out=this.value;saveS()"></div></div>
-      <div class="hint">單價請照官方價目表填入所選模型的價格；沒填的話只顯示 token 數，不算金額。</div></section>`;
-  }).join('') + `</div><div>
-  <section class="card"><h3>🖼 圖檔工作</h3>
-    <div class="lbl">產生生圖提示詞、校對圖檔使用</div>
-    <select onchange="S.imgAI=this.value;saveS()">${PROVS.map(p => `<option value="${p}" ${S.imgAI === p ? 'selected' : ''}>${N(p)}</option>`).join('')}</select></section>
-  <section class="card"><h3>💰 本月費用</h3>
-    <table class="tbl">${PROVS.map(p => `<tr><td>${N(p)}</td><td>${money(ms[p])}</td></tr>`).join('')}<tr><td><b>合計</b></td><td>${money(ms.total)}</td></tr></table>
-    ${ms.missing ? '<div class="hint">部分呼叫未填單價，沒有計入金額。</div>' : ''}
-    <div class="lbl">每月預算提醒（USD，0 = 不提醒）</div>
-    <input type="number" inputmode="decimal" value="${S.budget}" onchange="S.budget=+this.value||0;saveS()">
-    <div class="hint">這裡只是提醒。真正的保護是到三家後台設定「硬性」花費上限。</div></section>
-  <section class="card"><h3>🔒 安全說明</h3>
-    <div class="hint" style="margin-top:0">API Key 只存在這台裝置的瀏覽器裡，不會寫進程式、GitHub 或備份檔。手機和電腦要各自設定一次。建議使用這個 App 專用的 Key，並在三家後台各設每月硬性上限。</div></section>
-  <section class="card"><h3>💾 資料備份</h3>
-    <div class="btns"><button onclick="exportAll()">⬇️ 匯出全部紀錄</button><label class="btn">⬆️ 匯入備份<input type="file" accept=".json,application/json" hidden onchange="importAll(this.files[0])"></label></div>
-    <div class="hint">備份檔不含 API Key。可用來把紀錄從電腦搬到手機。</div></section>
-  <div class="empty">AI Council v${APP_VERSION}</div></div></div>`;
-}
-async function loadModels(p) {
-  S.keys[p] = document.getElementById('key_' + p).value.trim(); saveS();
-  toast(`${N(p)} 連線中…`);
-  try {
-    const l = await listModels(p);
-    S.lists[p] = l; if (!S.models[p] && l.length) S.models[p] = l[0];
-    saveS(); renderSettings(); toast(`${N(p)} 連線成功，共 ${l.length} 個模型`);
-  } catch (e) { toast(String(e.message || e)); }
-}
-function exportAll() {
-  const data = { app: 'ai-council', version: APP_VERSION, exportedAt: new Date().toISOString(), sessions: [...SESS.values()] };
-  download(JSON.stringify(data), `AI_Council_備份_${fmtDate(Date.now()).replace(/[/: ]/g, '')}.json`, 'application/json');
-}
-async function importAll(file) {
-  if (!file) return;
-  try {
-    const d = JSON.parse(await file.text()); const list = d.sessions || [];
-    for (const s of list) { if (s.status === 'running') s.status = 'paused'; SESS.set(s.id, s); await DB.put(s); }
-    toast(`已匯入 ${list.length} 筆`); renderSettings();
-  } catch (e) { toast('匯入失敗：檔案格式不符'); }
-}
-
-/* ===================== 啟動 ===================== */
-(async function init() {
-  document.getElementById('ver').textContent = 'v' + APP_VERSION;
-  await DB.open();
-  for (const s of await DB.all()) { if (s.status === 'running') { s.status = 'error'; s.current = null; await DB.put(s); } SESS.set(s.id, s); }
-  render();
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
 </script>
 </body>
