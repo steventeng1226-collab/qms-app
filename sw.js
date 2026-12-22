@@ -1,45 +1,11 @@
-// QMS Service Worker - Network First + Offline Support
-// index.html 使用 network-first，更新不需要改此檔案
-
-const CACHE = 'qms-static-v1';
-const PRECACHE = ['./index.html', './icon-192.png', './icon-512.png', './manifest.json'];
-
-self.addEventListener('install', e => {
-  // Pre-cache everything including index.html for offline support
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRECACHE)));
-  self.skipWaiting();
-});
-
-self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys =>
-    Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
-  ));
-  self.clients.claim();
-});
-
+// TradeLab service worker v1.6.0：程式檔「網路優先」（上線就拿最新版），離線才用快取；資料一律走網路
+const CACHE = 'tradelab-1.6.0', KEEP = [CACHE, 'tradelab-data'];
+const FILES = ['./', 'index.html', 'style.css', 'engine.js', 'dlab.js', 'analysis.js', 'loss.js', 'hist.js', 'model.js', 'stats.js', 'app.js', 'ref.json', 'manifest.json', 'icon.svg'];
+self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).catch(() => {})); self.skipWaiting(); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => !KEEP.includes(k)).map(k => caches.delete(k))))); self.clients.claim(); });
 self.addEventListener('fetch', e => {
-  const url = e.request.url;
-
-  // API calls: never cache
-  if (url.includes('script.google.com') ||
-      url.includes('anthropic.com') ||
-      url.includes('googleapis.com')) return;
-
-  // index.html: network first → always fresh when online, cached when offline
-  if (url.endsWith('/') || url.includes('index.html')) {
-    e.respondWith(
-      fetch(e.request)
-        .then(res => {
-          caches.open(CACHE).then(c => c.put(e.request, res.clone()));
-          return res;
-        })
-        .catch(() => caches.match(e.request))
-    );
-    return;
-  }
-
-  // Static assets: cache first
-  e.respondWith(
-    caches.match(e.request).then(cached => cached || fetch(e.request))
-  );
+  const u = new URL(e.request.url);
+  if (u.origin !== location.origin || e.request.method !== 'GET' || u.pathname.endsWith('/tradelab-data.json')) return;
+  e.respondWith(fetch(e.request).then(r => { if (r.ok) { const cp = r.clone(); caches.open(CACHE).then(c => c.put(e.request, cp)); } return r; })
+    .catch(() => caches.match(e.request, { ignoreSearch: true })));
 });
