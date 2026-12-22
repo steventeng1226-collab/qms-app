@@ -1,4 +1,4 @@
-/* TradeLab 模型 v1.6.0（D 組改為開盤前計畫＋真實成交）：把原始資料算成五個頁面要的數字（不碰畫面，node 可測） */
+/* TradeLab 模型 v1.7.0（D 組改為開盤前計畫＋真實成交）：把原始資料算成五個頁面要的數字（不碰畫面，node 可測） */
 (function (root) {
 'use strict';
 const TL = (typeof module !== 'undefined' && module.exports) ? require('./engine.js') : root.TL;
@@ -126,7 +126,10 @@ function build(data, now) {
   // 收盤後（13:30 後）算的是下一個交易日；已記下、還沒結束的其他單也要佔用當天額度
   const orderDay = isTd(today) && hm <= '13:30' ? today : nextTdAfter(today), held = (t, dir) => dAct.open.some(o => o.t === t && o.dir === dir), doneOn = (t, d) => dAll.fills.some(f => f.date === d && f.t === t && !f.blocked);
   const reserved = checks.filter(c => c.st !== 'none' && c.date === orderDay && !held(c.t, c.dir) && !doneOn(c.t, c.date)).reduce((a, c) => { const z = TLX.sizing({ dir: c.dir, entry: c.entry, stop: c.stop, limit: 1, lots: c.lots, disc: dOpt.disc, mode: c.mode, etf: c.t === '0053' }); return a + (z && !z.bad ? z.loss : 0); }, 0);
-  const todayPnl = dAll.fills.filter(f => f.date === orderDay && !f.blocked).reduce((a, f) => a + (f.realized || 0), 0), left = Math.max(0, lim.limit + Math.min(0, todayPnl) - reserved);
+  const todayPnl = dAll.fills.filter(f => f.date === orderDay && !f.blocked).reduce((a, f) => a + (f.realized || 0), 0), busy = (() => { try { const b = JSON.parse(cfg.busy || 'null'); return b && b.date === orderDay ? b.st : ''; } catch (e) { return ''; } })(), dayLimit = Math.round(lim.limit * (busy === 'y' ? 0.5 : 1)), left = Math.max(0, dayLimit + Math.min(0, todayPnl) - reserved);
+  // v1.7.0 事後檢查：放空成交價離當天漲停 3% 以內 → 違反紀律
+  const nearSeen = {}; dAct.fills.forEach(f => { const r = f.t !== '0053' && !f.blocked && f.status !== 'exit' && DL.KINDS[f.kind].side < 0 ? ref(f.t, f.date) : null; if (!r) return; const g = TLA.limUp(r) / f.price - 1, k = f.date + f.t; if (g <= 0.03 && !nearSeen[k]) { nearSeen[k] = 1; modeBad.push({ date: f.date, t: f.t, why: `在離漲停 ${Math.max(0, g * 100).toFixed(1)}% 的地方放空` }); } });
+  modeBad.sort((a, b) => a.date < b.date ? -1 : 1);
   const recons = (user.recons || []).filter(r => r.date >= runStart).map(r => { const app = dAct.recon[r.date + '|' + r.t] || 0; return { ...r, app, diff: r.broker - app, ok: Math.abs(r.broker - app) <= 1 }; });
   // 目前部位的停損參考
   for (const o of dAct.open) {
@@ -174,7 +177,7 @@ function build(data, now) {
 
   return { now, today, hm, vn: null, phase, runStart, start, capital, cfg, M, last, X, dataReady, revealed, dForX, bSignal, cSignal, cNeedReview,
     actx, limitLast, holders: TLA.holders(user.holders || []),
-    acc, R, decs, reviews, plansAll, plansBy, planX, planXAll, dAct, dPlan, human, hist, stmtReady, loss, missing, weakest, checks, checkReady, modeOf, modeBad, orderDay, reserved, todayPnl, left, recons, dOpt, missed, missStreak, diag, quotes, started, armed, tdays, fillFor, isTd, pdca: started ? pdca() : null };
+    acc, R, decs, reviews, plansAll, plansBy, planX, planXAll, dAct, dPlan, human, hist, stmtReady, loss, missing, weakest, checks, checkReady, modeOf, modeBad, orderDay, reserved, todayPnl, left, busy, dayLimit, kb: user.kb || [], kbReady: Array.isArray(user.kb), recons, dOpt, missed, missStreak, diag, quotes, started, armed, tdays, fillFor, isTd, pdca: started ? pdca() : null };
 
   // ---------- 檢討（PDCA）統計 ----------
   function pdca() {

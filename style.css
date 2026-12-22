@@ -275,3 +275,14 @@ tr.viol td { background: #fdecea; }
 .card.cond { border: 3px solid #b36b00; background: #fff8e1; } .cond td:first-child { width: 72px; }
 .card.cmpc { border-left: 6px solid #0040b0; } .cmpc .score { color: #0040b0; } .cmpg { font-weight: 800; font-size: 17px; }
 .cmpl { background: #eaf1ff; border-radius: 10px; padding: 8px 10px; margin: 8px 0; font-size: 16px; }
+
+/* v1.7.0 放空防呆、知識庫 */
+.stopno { background: var(--red); color: #fff; border-radius: 12px; padding: 12px 14px; margin: 10px 0; font-size: 16px; line-height: 1.55; } .stopno > b { font-size: 24px; display: block; } .stopno .own { border-top: 1px solid #ffffff80; margin-top: 8px; padding-top: 8px; }
+.busy { display: flex; flex-wrap: wrap; gap: 2px; }
+.kpop { border-left: 5px solid #0040b0; background: #eaf1ff; border-radius: 8px; padding: 8px 10px; margin: 8px 0; font-size: 15px; } .kpop small { display: block; font-weight: 700; color: #444; font-size: 13px; }
+.kpop.mine { border-color: #b36b00; background: #fff4e0; } .kpop.none { border-color: #777; background: #f0f0f0; } .kpop.note { border-color: #6a3fb0; background: #f3edff; }
+.kh { font-weight: 900; font-size: 17px; border-left: 6px solid #0040b0; padding-left: 8px; margin-bottom: 4px; } .kh.mine { border-color: #b36b00; } .kh.none { border-color: #777; } .kh.note { border-color: #6a3fb0; }
+.kcard { border-top: 1px solid var(--line); padding: 8px 0; } .kcard[hidden], [data-kgrp][hidden] { display: none; } .kcard summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; justify-content: space-between; align-items: center; gap: 8px; } .kcard summary::-webkit-details-marker { display: none; } .kcard summary::after { content: '›'; font-size: 20px; } .kcard[open] summary::after { transform: rotate(90deg); }
+.kprob { display: block; color: #0040b0; font-weight: 800; font-size: 16px; } .kr { display: grid; grid-template-columns: 60px 1fr; gap: 6px; font-size: 15px; padding: 3px 0; } .kr > span { color: #555; font-weight: 700; }
+#modal textarea { width: 100%; box-sizing: border-box; font-size: 16px; }
+.kno { color: #555; font-size: 13px; font-weight: 800; }
